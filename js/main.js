@@ -32,6 +32,7 @@ const projectsStatus = document.querySelector('#projects-status');
 const projectsGrid = document.querySelector('#projects-grid');
 const contactForm = document.querySelector('#contact-form');
 const formSuccess = document.querySelector('#form-success');
+const formSuccessText = document.querySelector('#form-success-text');
 const messageCount = document.querySelector('#message-count');
 const yearEl = document.querySelector('#year');
 
@@ -241,9 +242,24 @@ const icons = {
   external: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14zM5 5h6v2H6v11h11v-5h2v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>',
   star: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>',
   fork: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3a3 3 0 0 0-1 5.83V9a4 4 0 0 0 4 4h1v2.17a3 3 0 1 0 2 0V13h1a4 4 0 0 0 4-4v-.17A3 3 0 1 0 16 8.83V9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-.17A3 3 0 0 0 7 3zm0 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm10 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-5 12a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>',
-  alert: '<svg class="state__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2zm0-4h-2V7h2z"/></svg>',
-  folder: '<svg class="state__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm2 0v13h14V7h-8.8l-2-2z"/></svg>',
 };
+
+// 하프 물범 캐릭터 SVG: index.html의 스프라이트 부품(몸 + 앞지느러미 + 표정)을 <use>로 조립한다. 장식이므로 aria-hidden
+// extra에는 공 같은 소품 SVG를 넣는다
+const createSeal = ({ face = 'calm', flippers = 'down', className = '', extra = '' } = {}) => `
+  <svg class="seal ${className}" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    ${extra}
+    <use href="#seal-body" width="120" height="120"/>
+    <use href="#seal-flippers-${flippers}" width="120" height="120"/>
+    <use href="#seal-face-${face}" width="120" height="120"/>
+  </svg>`;
+
+// 로딩 때 하프 물범이 머리 위에 올려 균형을 잡는 공
+const sealBall = `
+  <g class="seal__ball">
+    <circle class="s-ball" cx="60" cy="9" r="10"/>
+    <path class="s-ball-band" d="M57 -0.5q-3 9.5 0 19h6q3-9.5 0-19z"/>
+  </g>`;
 
 // 프로젝트 객체 하나 → 카드 HTML 문자열 (템플릿 리터럴). index는 01, 02… 번호 표시에 쓴다
 const createProjectCard = ({ name, description, url, homepage, language, stars, forks, pushedAt }, index) => `
@@ -280,18 +296,23 @@ const renderProjects = () => {
   switch (status) {
     case 'loading':
       projectsGrid.innerHTML = '';
+      projectsMeta.textContent = 'GitHub에 공개된 저장소를 불러옵니다.';
       projectsStatus.innerHTML = `
         <div class="state state--loading">
-          <span class="spinner" aria-hidden="true"></span>
+          <div class="seal-bob" aria-hidden="true">
+            ${createSeal({ face: 'calm', flippers: 'up', className: 'seal--bob', extra: sealBall })}
+            <span class="seal-bob__water"></span>
+          </div>
           <p class="state__title">프로젝트를 불러오는 중...</p>
         </div>`;
       break;
 
     case 'error':
       projectsGrid.innerHTML = '';
+      projectsMeta.textContent = 'GitHub에서 저장소 목록을 받아 오지 못했습니다.';
       projectsStatus.innerHTML = `
         <div class="state state--error" role="alert">
-          ${icons.alert}
+          ${createSeal({ face: 'sad', className: 'seal--sad' })}
           <p class="state__title">프로젝트를 불러올 수 없습니다</p>
           <p class="state__desc">${escapeHTML(errorMessage)}</p>
           <button type="button" class="btn btn--primary" data-action="retry">다시 시도</button>
@@ -302,7 +323,10 @@ const renderProjects = () => {
       projectsGrid.innerHTML = '';
       projectsStatus.innerHTML = `
         <div class="state state--empty">
-          ${icons.folder}
+          <div class="state__seal">
+            ${createSeal({ face: 'calm', className: 'seal--empty' })}
+            <span class="state__bubble" aria-hidden="true">?</span>
+          </div>
           <p class="state__title">표시할 프로젝트가 없습니다</p>
           <p class="state__desc">공개 저장소가 생기면 여기에 카드로 나타납니다.</p>
         </div>`;
@@ -438,10 +462,10 @@ const renderCharCount = () => {
 
 const renderFormSuccess = (name = '') => {
   if (formState.submitted) {
-    formSuccess.textContent = `${name}님, 메시지가 접수되었습니다. 감사합니다! (데모 폼이라 실제로 전송되지는 않습니다)`;
+    formSuccessText.textContent = `${name}님, 메시지가 접수되었습니다. 감사합니다! (데모 폼이라 실제로 전송되지는 않습니다)`;
     formSuccess.classList.add('show');
   } else {
-    formSuccess.textContent = '';
+    formSuccessText.textContent = '';
     formSuccess.classList.remove('show');
   }
 };

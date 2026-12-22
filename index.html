@@ -15,6 +15,72 @@
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
+  <!-- 하프 물범 캐릭터 부품 모음(SVG 스프라이트): 직접 그린 하얀 아기 하프 물범. 몸·표정·앞지느러미를 <use>로 조립해 쓴다.
+       색은 CSS 변수(--seal-*)를 따르므로 다크 모드에서도 같이 바뀐다. 화면에는 보이지 않는다. -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="seal-body" viewBox="0 0 120 120">
+      <path class="s-skin" d="M53 106c-11 2-21 7-25 12 9 2 19-1 27-7z"/>
+      <path class="s-skin" d="M67 106c11 2 21 7 25 12-9 2-19-1-27-7z"/>
+      <path class="s-skin" d="M60 20c27 0 44 19 44 46 0 29-18 46-44 46S16 95 16 66c0-27 17-46 44-46z"/>
+      <ellipse class="s-belly" cx="60" cy="93" rx="27" ry="16"/>
+      <path class="s-tuft" d="M50 22q3-8 7-1q3-7 7 1M21 82q-3 4 1 7M99 82q3 4-1 7M40 106q3 3 7 2M80 106q-3 3-7 2"/>
+      <path class="s-whisker" d="M48 69l-14-3M48 72.5l-14 1M72 69l14-3M72 72.5l14 1"/>
+      <ellipse class="s-muzzle" cx="54.5" cy="70.5" rx="6.5" ry="5"/>
+      <ellipse class="s-muzzle" cx="65.5" cy="70.5" rx="6.5" ry="5"/>
+      <circle class="s-dot" cx="52" cy="71" r="0.8"/>
+      <circle class="s-dot" cx="55.5" cy="73" r="0.8"/>
+      <circle class="s-dot" cx="68" cy="71" r="0.8"/>
+      <circle class="s-dot" cx="64.5" cy="73" r="0.8"/>
+      <path class="s-nose" d="M56.5 63.5h7q1.4 0 .5 1.3l-3 3q-1 1-2 0l-3-3q-.9-1.3.5-1.3z"/>
+    </symbol>
+    <symbol id="seal-face-calm" viewBox="0 0 120 120">
+      <ellipse class="s-cheek" cx="30" cy="68" rx="6.5" ry="4"/>
+      <ellipse class="s-cheek" cx="90" cy="68" rx="6.5" ry="4"/>
+      <circle class="s-ink" cx="43" cy="55" r="7.2"/>
+      <circle class="s-ink" cx="77" cy="55" r="7.2"/>
+      <circle class="s-shine" cx="45.6" cy="52.4" r="2.7"/>
+      <circle class="s-shine" cx="79.6" cy="52.4" r="2.7"/>
+      <circle class="s-shine" cx="40.6" cy="58" r="1.1"/>
+      <circle class="s-shine" cx="74.6" cy="58" r="1.1"/>
+      <path class="s-line" d="M57 78.5q3 2.6 6 0"/>
+    </symbol>
+    <symbol id="seal-face-happy" viewBox="0 0 120 120">
+      <ellipse class="s-cheek" cx="30" cy="68" rx="7" ry="4.5"/>
+      <ellipse class="s-cheek" cx="90" cy="68" rx="7" ry="4.5"/>
+      <path class="s-line" d="M36 58q7-9 14 0M70 58q7-9 14 0"/>
+      <path class="s-mouth" d="M55.5 77.5q4.5 8.5 9 0z"/>
+    </symbol>
+    <symbol id="seal-face-sad" viewBox="0 0 120 120">
+      <ellipse class="s-cheek" cx="30" cy="69" rx="6" ry="3.5"/>
+      <ellipse class="s-cheek" cx="90" cy="69" rx="6" ry="3.5"/>
+      <path class="s-line" d="M34 46l11-4M86 46l-11-4"/>
+      <circle class="s-ink" cx="43" cy="57" r="6.4"/>
+      <circle class="s-ink" cx="77" cy="57" r="6.4"/>
+      <circle class="s-shine" cx="45.2" cy="54.8" r="2.2"/>
+      <circle class="s-shine" cx="79.2" cy="54.8" r="2.2"/>
+      <path class="s-tear" d="M83 63q4.5 6.5 0 9q-4.5-2.5 0-9z"/>
+      <path class="s-line" d="M55 83q5-5 10 0"/>
+    </symbol>
+    <symbol id="seal-face-sleepy" viewBox="0 0 120 120">
+      <ellipse class="s-cheek" cx="30" cy="68" rx="6.5" ry="4"/>
+      <ellipse class="s-cheek" cx="90" cy="68" rx="6.5" ry="4"/>
+      <path class="s-line" d="M36 56q7 6 14 0M70 56q7 6 14 0"/>
+      <circle class="s-mouth" cx="60" cy="80" r="2.3"/>
+    </symbol>
+    <symbol id="seal-flippers-down" viewBox="0 0 120 120">
+      <path class="s-skin" d="M24 72c-10 6-15 16-13 25 8 0 15-7 17-15z"/>
+      <path class="s-skin" d="M96 72c10 6 15 16 13 25-8 0-15-7-17-15z"/>
+    </symbol>
+    <symbol id="seal-flippers-up" viewBox="0 0 120 120">
+      <path class="s-skin" d="M25 62c-10-6-16-18-14-27 8 1 15 10 17 20z"/>
+      <path class="s-skin" d="M95 62c10-6 16-18 14-27-8 1-15 10-17 20z"/>
+    </symbol>
+    <symbol id="seal-flippers-clap" viewBox="0 0 120 120">
+      <path class="s-skin" d="M31 96c6-9 19-12 27-6-4 7-18 10-27 6z"/>
+      <path class="s-skin" d="M89 96c-6-9-19-12-27-6 4 7 18 10 27 6z"/>
+    </symbol>
+  </svg>
+
   <!-- 헤더: 로고(왼쪽) + 메뉴(오른쪽) + 다크 모드/햄버거 버튼 -->
   <header class="site-header" id="site-header">
     <nav class="navbar container" aria-label="주 메뉴">
@@ -68,6 +134,20 @@
         </div>
 
         <aside class="now-card reveal" aria-label="요즘의 임유정">
+          <!-- 하프 물범: 라이트 모드에서는 앞지느러미를 흔들고, 다크 모드에서는 달빛 아래 얼음 위에서 졸고 있다 (장식) -->
+          <svg class="seal seal--hero" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <path class="seal__moon" d="M14 2a12 12 0 1 0 13 19 10 10 0 1 1-13-19z"/>
+            <path class="seal__floe" d="M2 112l12-7h92l12 7-7 8H9z"/>
+            <use href="#seal-body" width="120" height="120"/>
+            <path class="s-skin" d="M24 72c-10 6-15 16-13 25 8 0 15-7 17-15z"/>
+            <g class="seal__wave">
+              <path class="s-skin" d="M95 66c10-5 18-15 18-24-8-1-16 7-20 17z"/>
+            </g>
+            <path class="s-skin seal__rest-flipper" d="M96 72c10 6 15 16 13 25-8 0-15-7-17-15z"/>
+            <use class="seal__face--awake" href="#seal-face-happy" width="120" height="120"/>
+            <use class="seal__face--sleepy" href="#seal-face-sleepy" width="120" height="120"/>
+            <text class="seal__zz" x="94" y="34">z<tspan dx="1" dy="-12">Z</tspan></text>
+          </svg>
           <p class="now-card__label"><span class="now-card__dot" aria-hidden="true"></span>요즘의 나</p>
           <dl class="now-card__list">
             <div class="now-card__row">
@@ -121,6 +201,11 @@
         <div class="about">
           <figure class="about__photo reveal">
             <img src="images/profile.svg" alt="임유정의 프로필 일러스트: 책과 노트북을 앞에 두고 웃고 있는 사람" width="320" height="400">
+            <svg class="seal seal--about" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <use href="#seal-body" width="120" height="120"/>
+              <use href="#seal-flippers-down" width="120" height="120"/>
+              <use href="#seal-face-calm" width="120" height="120"/>
+            </svg>
             <figcaption class="about__caption">임유정 <span>Yujung Lim · @dbdlf</span></figcaption>
           </figure>
 
@@ -298,7 +383,14 @@
           </div>
 
           <button type="submit" class="btn btn--primary btn--block">보내기</button>
-          <p class="form-success" id="form-success" role="status"></p>
+          <div class="form-success" id="form-success" role="status">
+            <svg class="seal seal--success" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <use href="#seal-body" width="120" height="120"/>
+              <use href="#seal-flippers-clap" width="120" height="120"/>
+              <use href="#seal-face-happy" width="120" height="120"/>
+            </svg>
+            <p class="form-success__text" id="form-success-text"></p>
+          </div>
         </form>
       </div>
     </section>
@@ -329,7 +421,13 @@
   </footer>
 
   <button type="button" class="scroll-top" id="scroll-top" aria-label="맨 위로 이동">
-    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12z"/></svg>
+    <!-- 지느러미를 번쩍 든 하프 물범 + 작은 위쪽 화살표: 누르면 맨 위로 쑥 -->
+    <svg class="scroll-top__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6l-6 6h12z"/></svg>
+    <svg class="seal seal--top" viewBox="10 14 100 106" aria-hidden="true" focusable="false">
+      <use href="#seal-body" width="120" height="120"/>
+      <use href="#seal-flippers-up" width="120" height="120"/>
+      <use href="#seal-face-happy" width="120" height="120"/>
+    </svg>
   </button>
 </body>
 </html>
