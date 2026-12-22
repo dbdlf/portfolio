@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI 엔지니어를 꿈꾸는 임유정의 포트폴리오. NLP, LLM, MLOps, 클라우드를 공부하고 있습니다.">
+  <title>임유정 | AI 엔지니어 포트폴리오</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <!-- 헤더: 로고(왼쪽) + 메뉴(오른쪽) + 다크 모드/햄버거 버튼 -->
+  <header class="site-header" id="site-header">
+    <nav class="navbar container" aria-label="주 메뉴">
+      <a href="#hero" class="logo" aria-label="임유정 홈으로">
+        <span class="logo__mark" aria-hidden="true">임</span>
+        <span class="logo__text">임유정<span class="logo__en">Yujung Lim</span></span>
+      </a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-buttons">
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="다크 모드로 전환" aria-pressed="false">
+          <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        </button>
+        <button type="button" class="icon-btn hamburger" id="hamburger" aria-label="메뉴 열기" aria-controls="nav-menu" aria-expanded="false">
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero: 인사말 + CTA 버튼 + 요즘의 나 카드 -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="hero__eyebrow reveal">Portfolio &mdash; 2026</p>
+          <h1 class="hero__title reveal" id="hero-title">
+            안녕하세요,<br>
+            <span class="highlight">임유정</span>입니다.
+          </h1>
+          <p class="hero__role reveal"><em>AI Engineer</em>, in progress.</p>
+          <p class="hero__desc reveal">
+            인공지능을 전공하며 NLP와 LLM 서비스를 모델부터 실제 운영까지 만드는 엔지니어를 목표로 공부하고 있습니다.
+          </p>
+          <div class="hero__actions reveal">
+            <a href="#projects" class="btn btn--primary">
+              프로젝트 보기
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg>
+            </a>
+            <a href="#contact" class="btn btn--ghost">연락하기</a>
+          </div>
+        </div>
+
+        <aside class="now-card reveal" aria-label="요즘의 임유정">
+          <p class="now-card__label"><span class="now-card__dot" aria-hidden="true"></span>요즘의 나</p>
+          <dl class="now-card__list">
+            <div class="now-card__row">
+              <dt>전공</dt>
+              <dd>인공지능</dd>
+            </div>
+            <div class="now-card__row">
+              <dt>부전공</dt>
+              <dd>클라우드 융합 <small>(데이터보안 COSS)</small></dd>
+            </div>
+            <div class="now-card__row">
+              <dt>집중</dt>
+              <dd>NLP · LLM · MLOps</dd>
+            </div>
+            <div class="now-card__row">
+              <dt>배우는 중</dt>
+              <dd>AWS · Linux</dd>
+            </div>
+          </dl>
+          <p class="now-card__motto">&ldquo;Una.&rdquo;</p>
+        </aside>
+      </div>
+
+      <!-- 흘러가는 키워드 띠 (장식) -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>NLP</span><span class="marquee__sep">✦</span>
+          <span>LLM Engineering</span><span class="marquee__sep">✦</span>
+          <span>Model Serving</span><span class="marquee__sep">✦</span>
+          <span>MLOps</span><span class="marquee__sep">✦</span>
+          <span>Cloud</span><span class="marquee__sep">✦</span>
+          <span>Secure AI</span><span class="marquee__sep">✦</span>
+          <span>NLP</span><span class="marquee__sep">✦</span>
+          <span>LLM Engineering</span><span class="marquee__sep">✦</span>
+          <span>Model Serving</span><span class="marquee__sep">✦</span>
+          <span>MLOps</span><span class="marquee__sep">✦</span>
+          <span>Cloud</span><span class="marquee__sep">✦</span>
+          <span>Secure AI</span><span class="marquee__sep">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About: 자기소개 + 프로필 이미지 + 로드맵 -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section__header reveal">
+          <p class="section__eyebrow"><span class="section__num">01</span>About</p>
+          <h2 class="section__title" id="about-title">저를 소개합니다</h2>
+        </header>
+
+        <div class="about">
+          <figure class="about__photo reveal">
+            <img src="images/profile.svg" alt="임유정의 프로필 일러스트: 책과 노트북을 앞에 두고 웃고 있는 사람" width="320" height="400">
+            <figcaption class="about__caption">임유정 <span>Yujung Lim · @dbdlf</span></figcaption>
+          </figure>
+
+          <div class="about__body reveal">
+            <p class="about__lead">
+              모델을 만드는 데서 멈추지 않고, <strong>사람들이 실제로 쓰는 서비스</strong>까지 책임지는 AI 엔지니어가 되고 싶습니다.
+            </p>
+            <p>
+              인공지능을 전공하고 클라우드 융합(데이터보안 COSS)을 부전공하고 있습니다.
+              지금은 NLP·LLM 애플리케이션, 모델 서빙, MLOps를 중심으로 공부하며 AWS와 Linux를 익히고 있습니다.
+            </p>
+            <p>
+              이 사이트는 React를 배우기 전에 DOM, 이벤트, 비동기 처리를 손으로 익히려고 라이브러리 없이 만들었습니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 로드맵: 세 갈래 성장 계획 -->
+        <div class="roadmap">
+          <h3 class="roadmap__title reveal">앞으로의 길 <em>Roadmap</em></h3>
+          <ol class="timeline">
+            <li class="timeline__item reveal">
+              <span class="timeline__num">01</span>
+              <h4 class="timeline__title">AI Engineering</h4>
+              <p class="timeline__desc">NLP와 LLM 서비스를 모델부터 프로덕션까지 만든다.</p>
+              <ul class="timeline__tags">
+                <li>NLP</li>
+                <li>LLM Applications</li>
+                <li>Model Serving</li>
+                <li>MLOps</li>
+              </ul>
+            </li>
+            <li class="timeline__item reveal">
+              <span class="timeline__num">02</span>
+              <h4 class="timeline__title">Cloud</h4>
+              <p class="timeline__desc">클라우드 융합 부전공과 CNU 데이터보안 COSS에서 클라우드를 배운다.</p>
+              <ul class="timeline__tags">
+                <li>Cloud Platform</li>
+                <li>Cloud Database</li>
+                <li>Cloud Architecture</li>
+                <li>Service Design</li>
+              </ul>
+            </li>
+            <li class="timeline__item reveal">
+              <span class="timeline__num">03 <span class="timeline__badge">2027 →</span></span>
+              <h4 class="timeline__title">Secure AI</h4>
+              <p class="timeline__desc">CNU 사이버보안 개발자 트랙에서 믿을 수 있는 AI를 공부한다.</p>
+              <ul class="timeline__tags">
+                <li>Trustworthy AI</li>
+                <li>AI Security</li>
+                <li>Cloud Security</li>
+                <li>Secure Coding</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills: 기술 스택 목록 -->
+    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section__header reveal">
+          <p class="section__eyebrow"><span class="section__num">02</span>Skills</p>
+          <h2 class="section__title" id="skills-title">다루는 기술</h2>
+          <p class="section__desc"><span class="tag tag--learning tag--inline">배우는 중</span> 표시는 지금 익히고 있는 기술입니다.</p>
+        </header>
+
+        <div class="skill-rows">
+          <article class="skill-row reveal">
+            <h3 class="skill-row__title">Languages<span>언어</span></h3>
+            <ul class="tag-list">
+              <li class="tag">Python</li>
+              <li class="tag">Java</li>
+              <li class="tag">C</li>
+              <li class="tag">C++</li>
+              <li class="tag">JSX</li>
+            </ul>
+          </article>
+
+          <article class="skill-row reveal">
+            <h3 class="skill-row__title">AI &amp; Data<span>인공지능 · 데이터</span></h3>
+            <ul class="tag-list">
+              <li class="tag">PyTorch</li>
+              <li class="tag">TensorFlow</li>
+              <li class="tag">scikit-learn</li>
+              <li class="tag">NumPy</li>
+              <li class="tag">Pandas</li>
+              <li class="tag">Matplotlib</li>
+              <li class="tag">Jupyter</li>
+            </ul>
+          </article>
+
+          <article class="skill-row reveal">
+            <h3 class="skill-row__title">Frameworks<span>프레임워크 · 웹</span></h3>
+            <ul class="tag-list">
+              <li class="tag">FastAPI</li>
+              <li class="tag">Node.js</li>
+              <li class="tag">Electron</li>
+              <li class="tag">HTML · CSS · JS</li>
+            </ul>
+          </article>
+
+          <article class="skill-row reveal">
+            <h3 class="skill-row__title">Cloud &amp; Tools<span>클라우드 · 도구</span></h3>
+            <ul class="tag-list">
+              <li class="tag tag--learning">AWS</li>
+              <li class="tag tag--learning">Linux</li>
+              <li class="tag">Ubuntu</li>
+              <li class="tag">Docker</li>
+              <li class="tag">Git</li>
+              <li class="tag">GitHub</li>
+              <li class="tag">Vercel</li>
+              <li class="tag">Render</li>
+              <li class="tag">VS Code</li>
+              <li class="tag">Claude Code</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects: GitHub API로 채워지는 카드 목록 -->
+    <section class="section" id="projects" aria-labelledby="projects-title" aria-busy="false">
+      <div class="container">
+        <header class="section__header reveal">
+          <p class="section__eyebrow"><span class="section__num">03</span>Projects</p>
+          <h2 class="section__title" id="projects-title">만들어 온 것들</h2>
+          <p class="section__desc" id="projects-meta">GitHub에 공개된 저장소를 불러옵니다.</p>
+        </header>
+
+        <!-- 로딩/에러/빈 상태 메시지가 그려지는 곳 -->
+        <div class="projects-status" id="projects-status" aria-live="polite"></div>
+        <!-- 성공 상태의 카드 목록이 그려지는 곳 -->
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact: 문의 폼 -->
+    <section class="section section--alt" id="contact" aria-labelledby="contact-title">
+      <div class="container contact">
+        <header class="section__header contact__intro reveal">
+          <p class="section__eyebrow"><span class="section__num">04</span>Contact</p>
+          <h2 class="section__title" id="contact-title">함께 이야기해요</h2>
+          <p class="section__desc">
+            함께 공부하거나 프로젝트 이야기를 나누고 싶다면 편하게 남겨 주세요.
+          </p>
+          <a href="https://github.com/dbdlf" class="contact__link" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+            github.com/dbdlf
+            <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14z"/></svg>
+          </a>
+        </header>
+
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="form-field">
+            <label for="name" class="form-label">이름</label>
+            <input type="text" id="name" name="name" class="form-input" autocomplete="name" placeholder="홍길동" aria-describedby="name-error" required>
+            <p class="field-error" id="name-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="email" class="form-label">이메일</label>
+            <input type="email" id="email" name="email" class="form-input" autocomplete="email" placeholder="name@example.com" aria-describedby="email-error" required>
+            <p class="field-error" id="email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-field">
+            <div class="form-label-row">
+              <label for="message" class="form-label">메시지</label>
+              <span class="char-count" id="message-count">0 / 500</span>
+            </div>
+            <textarea id="message" name="message" class="form-input form-textarea" rows="5" maxlength="500" placeholder="10자 이상 적어 주세요." aria-describedby="message-error message-count" required></textarea>
+            <p class="field-error" id="message-error" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--block">보내기</button>
+          <p class="form-success" id="form-success" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: 좌우명 + 저작권 + 소셜 링크 -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <p class="footer__motto">&ldquo;Una.&rdquo;</p>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; <span id="year">2026</span> 임유정. HTML, CSS, JavaScript로 만들었습니다.</p>
+        <ul class="social-list">
+          <li>
+            <a href="https://github.com/dbdlf" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub (새 창)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a href="#contact" class="social-link">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2L12 12.2 19.6 7H4.4zM20 8.6l-7.4 5.1a1 1 0 0 1-1.2 0L4 8.6V17h16V8.6z"/></svg>
+              <span>Contact</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="scroll-top" id="scroll-top" aria-label="맨 위로 이동">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12z"/></svg>
+  </button>
+</body>
+</html>

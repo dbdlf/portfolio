@@ -1,0 +1,505 @@
+/* ==========================================================================
+   포트폴리오 스크립트
+   모든 기능은 같은 흐름을 따른다.
+     사용자 이벤트 → 상태(state) 변경 → render 함수가 DOM을 상태에 맞게 다시 그림
+   ========================================================================== */
+
+'use strict';
+
+/* 0. 설정값: 기준값을 바꾸고 싶으면 여기만 고친다 (README에도 적혀 있음) */
+const CONFIG = {
+  githubUsername: 'dbdlf',
+  navScrollThreshold: 60, // 이 높이(px) 이상 스크롤하면 네비게이션 배경이 바뀐다
+  scrollTopThreshold: 300, // 이 높이(px) 이상 스크롤하면 맨 위로 버튼이 나타난다
+  revealThreshold: 0.2, // 요소가 20% 보이면 스크롤 애니메이션을 시작한다
+  maxProjects: 12, // Projects 섹션에 보여 줄 최대 카드 수
+  themeStorageKey: 'portfolio-theme',
+};
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+
+/* 1. DOM 요소 선택 -------------------------------------------------------- */
+const root = document.documentElement;
+const header = document.querySelector('#site-header');
+const navMenu = document.querySelector('#nav-menu');
+const hamburger = document.querySelector('#hamburger');
+const themeToggle = document.querySelector('#theme-toggle');
+const scrollTopButton = document.querySelector('#scroll-top');
+const projectsSection = document.querySelector('#projects');
+const projectsMeta = document.querySelector('#projects-meta');
+const projectsStatus = document.querySelector('#projects-status');
+const projectsGrid = document.querySelector('#projects-grid');
+const contactForm = document.querySelector('#contact-form');
+const formSuccess = document.querySelector('#form-success');
+const messageCount = document.querySelector('#message-count');
+const yearEl = document.querySelector('#year');
+
+/* 2. 다크 모드 -------------------------------------------------------------
+   흐름: 토글 클릭 → themeState.theme 변경 + localStorage 저장 → renderTheme()
+   CSS는 [data-theme="dark"]의 변수 값만 바꾸므로 전체 화면 색이 한 번에 바뀐다. */
+const readSavedTheme = () => {
+  try {
+    return localStorage.getItem(CONFIG.themeStorageKey);
+  } catch {
+    return null; // 저장소를 쓸 수 없는 환경(일부 사생활 보호 모드)
+  }
+};
+
+const saveTheme = (theme) => {
+  try {
+    localStorage.setItem(CONFIG.themeStorageKey, theme);
+  } catch {
+    // 저장에 실패해도 화면 전환은 그대로 동작한다
+  }
+};
+
+const themeState = {
+  theme: readSavedTheme() === 'dark' ? 'dark' : 'light',
+};
+
+const renderTheme = () => {
+  const { theme } = themeState;
+  const isDark = theme === 'dark';
+
+  root.setAttribute('data-theme', theme);
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+  themeToggle.setAttribute('aria-label', isDark ? '라이트 모드로 전환' : '다크 모드로 전환');
+};
+
+const setTheme = (theme) => {
+  themeState.theme = theme;
+  saveTheme(theme);
+  renderTheme();
+};
+
+themeToggle.addEventListener('click', () => {
+  setTheme(themeState.theme === 'dark' ? 'light' : 'dark');
+});
+
+renderTheme();
+
+/* 3. 햄버거 메뉴 --------------------------------------------------------- */
+const isMenuOpen = () => navMenu.classList.contains('active');
+
+const syncMenuAria = () => {
+  const open = isMenuOpen();
+  hamburger.setAttribute('aria-expanded', String(open));
+  hamburger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+};
+
+const closeMenu = () => {
+  navMenu.classList.remove('active');
+  hamburger.classList.remove('active');
+  syncMenuAria();
+};
+
+hamburger.addEventListener('click', () => {
+  navMenu.classList.toggle('active');
+  hamburger.classList.toggle('active');
+  syncMenuAria();
+});
+
+// Esc 키, 메뉴 바깥 클릭, 태블릿 이상으로 화면이 넓어지면 메뉴를 닫는다
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && isMenuOpen()) {
+    closeMenu();
+    hamburger.focus();
+  }
+});
+
+document.addEventListener('click', (event) => {
+  if (isMenuOpen() && !event.target.closest('.navbar')) {
+    closeMenu();
+  }
+});
+
+window.matchMedia('(min-width: 768px)').addEventListener('change', ({ matches }) => {
+  if (matches) closeMenu();
+});
+
+/* 4. 부드러운 스크롤 ------------------------------------------------------
+   앵커의 기본 동작(즉시 점프)을 막고 scrollIntoView로 부드럽게 이동한다. */
+document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    const targetId = link.getAttribute('href');
+    const target = targetId.length > 1 ? document.querySelector(targetId) : null;
+    if (!target) return;
+
+    event.preventDefault();
+    target.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
+    history.pushState(null, '', targetId);
+    closeMenu();
+  });
+});
+
+/* 5. 스크롤에 따른 네비게이션 배경 & 맨 위로 버튼 --------------------------
+   흐름: scroll 이벤트 → 현재 스크롤 위치(상태) 계산 → 클래스 토글로 화면 반영 */
+let scrollTicking = false;
+
+const renderScrollState = () => {
+  const { scrollY } = window;
+  header.classList.toggle('scrolled', scrollY >= CONFIG.navScrollThreshold);
+  scrollTopButton.classList.toggle('show', scrollY >= CONFIG.scrollTopThreshold);
+  scrollTicking = false;
+};
+
+window.addEventListener(
+  'scroll',
+  () => {
+    // 스크롤 이벤트는 아주 자주 발생하므로, 한 프레임에 한 번만 그린다
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(renderScrollState);
+  },
+  { passive: true },
+);
+
+scrollTopButton.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: scrollBehavior });
+});
+
+renderScrollState();
+
+/* 6. 스크롤 애니메이션 (Intersection Observer) --------------------------- */
+const revealObserver =
+  'IntersectionObserver' in window
+    ? new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach(({ isIntersecting, target }) => {
+            if (!isIntersecting) return;
+            target.classList.add('is-visible');
+            observer.unobserve(target); // 한 번 나타나면 더 볼 필요가 없다
+          });
+        },
+        { threshold: CONFIG.revealThreshold },
+      )
+    : null;
+
+const observeReveal = (elements) => {
+  elements.forEach((element) => {
+    if (revealObserver) {
+      revealObserver.observe(element);
+    } else {
+      element.classList.add('is-visible');
+    }
+  });
+};
+
+observeReveal(document.querySelectorAll('.reveal'));
+
+/* 7. GitHub 프로젝트 ------------------------------------------------------
+   흐름: fetch 시작 → status: loading → 응답에 따라 success / empty / error
+         → renderProjects()가 status에 맞는 화면을 그린다. */
+let projectsState = {
+  status: 'idle', // 'idle' | 'loading' | 'success' | 'empty' | 'error'
+  repos: [],
+  errorMessage: '',
+};
+
+const setProjectsState = (nextState) => {
+  projectsState = { ...projectsState, ...nextState };
+  renderProjects();
+};
+
+// API 응답의 글자를 HTML로 넣기 전에 특수문자를 바꿔 스크립트 삽입을 막는다
+const escapeHTML = (value) =>
+  String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[char]);
+
+const isHttpUrl = (value) => /^https?:\/\//i.test(value ?? '');
+
+const dateFormatter = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'short', day: 'numeric' });
+
+// GitHub 응답 객체에서 필요한 값만 구조분해 할당으로 꺼낸다
+const toProject = ({
+  name,
+  description,
+  html_url: url,
+  homepage,
+  language,
+  stargazers_count: stars,
+  forks_count: forks,
+  pushed_at: pushedAt,
+}) => ({
+  name,
+  description,
+  url,
+  homepage: isHttpUrl(homepage) ? homepage : '',
+  language,
+  stars,
+  forks,
+  pushedAt,
+});
+
+const icons = {
+  external: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14zM5 5h6v2H6v11h11v-5h2v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>',
+  star: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>',
+  fork: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3a3 3 0 0 0-1 5.83V9a4 4 0 0 0 4 4h1v2.17a3 3 0 1 0 2 0V13h1a4 4 0 0 0 4-4v-.17A3 3 0 1 0 16 8.83V9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-.17A3 3 0 0 0 7 3zm0 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm10 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-5 12a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>',
+  alert: '<svg class="state__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2zm0-4h-2V7h2z"/></svg>',
+  folder: '<svg class="state__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm2 0v13h14V7h-8.8l-2-2z"/></svg>',
+};
+
+// 프로젝트 객체 하나 → 카드 HTML 문자열 (템플릿 리터럴). index는 01, 02… 번호 표시에 쓴다
+const createProjectCard = ({ name, description, url, homepage, language, stars, forks, pushedAt }, index) => `
+  <article class="project-card reveal">
+    <div class="project-card__top">
+      <span class="project-card__index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+      <a class="project-card__ext" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(name)} 저장소 열기 (새 창)">${icons.external}</a>
+    </div>
+    <h3 class="project-card__title">
+      <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(name)}</a>
+    </h3>
+    <p class="project-card__desc${description ? '' : ' project-card__desc--empty'}">
+      ${description ? escapeHTML(description) : '아직 설명이 없는 저장소입니다.'}
+    </p>
+    <ul class="project-card__meta">
+      ${language ? `<li><span class="lang-dot" data-lang="${escapeHTML(language)}"></span>${escapeHTML(language)}</li>` : ''}
+      <li>${icons.star}<span class="visually-hidden">Stars:</span> ${stars}</li>
+      <li>${icons.fork}<span class="visually-hidden">Forks:</span> ${forks}</li>
+    </ul>
+    <footer class="project-card__footer">
+      <time datetime="${escapeHTML(pushedAt)}">업데이트 ${dateFormatter.format(new Date(pushedAt))}</time>
+      <div class="project-card__links">
+        ${homepage ? `<a class="project-card__link" href="${escapeHTML(homepage)}" target="_blank" rel="noopener noreferrer">데모</a>` : ''}
+        <a class="project-card__link" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">코드 보기</a>
+      </div>
+    </footer>
+  </article>
+`;
+
+const renderProjects = () => {
+  const { status, repos, errorMessage } = projectsState;
+  projectsSection.setAttribute('aria-busy', String(status === 'loading'));
+
+  switch (status) {
+    case 'loading':
+      projectsGrid.innerHTML = '';
+      projectsStatus.innerHTML = `
+        <div class="state state--loading">
+          <span class="spinner" aria-hidden="true"></span>
+          <p class="state__title">프로젝트를 불러오는 중...</p>
+        </div>`;
+      break;
+
+    case 'error':
+      projectsGrid.innerHTML = '';
+      projectsStatus.innerHTML = `
+        <div class="state state--error" role="alert">
+          ${icons.alert}
+          <p class="state__title">프로젝트를 불러올 수 없습니다</p>
+          <p class="state__desc">${escapeHTML(errorMessage)}</p>
+          <button type="button" class="btn btn--primary" data-action="retry">다시 시도</button>
+        </div>`;
+      break;
+
+    case 'empty':
+      projectsGrid.innerHTML = '';
+      projectsStatus.innerHTML = `
+        <div class="state state--empty">
+          ${icons.folder}
+          <p class="state__title">표시할 프로젝트가 없습니다</p>
+          <p class="state__desc">공개 저장소가 생기면 여기에 카드로 나타납니다.</p>
+        </div>`;
+      projectsMeta.textContent = '아직 공개된 저장소가 없습니다.';
+      break;
+
+    case 'success':
+      projectsStatus.innerHTML = '';
+      projectsGrid.innerHTML = repos.map((repo, index) => createProjectCard(repo, index)).join('');
+      projectsMeta.textContent = `GitHub의 공개 저장소 ${repos.length}개를 스타 수 순으로 보여 줍니다. (포크 제외)`;
+      observeReveal(projectsGrid.querySelectorAll('.reveal'));
+      break;
+
+    default:
+      projectsStatus.innerHTML = '';
+      projectsGrid.innerHTML = '';
+  }
+};
+
+// 실패 원인에 맞는 안내 문구를 만든다
+const createResponseError = (response) => {
+  const remaining = response.headers.get('x-ratelimit-remaining');
+  const resetAt = Number(response.headers.get('x-ratelimit-reset'));
+
+  if (response.status === 403 || response.status === 429) {
+    if (remaining === '0' && resetAt) {
+      const minutes = Math.max(1, Math.ceil((resetAt * 1000 - Date.now()) / 60000));
+      return new Error(`GitHub API 요청 한도(시간당 60회)를 넘었습니다. 약 ${minutes}분 뒤에 다시 시도해 주세요.`);
+    }
+    return new Error('GitHub API 요청 한도를 넘었거나 접근이 거부되었습니다. 잠시 뒤에 다시 시도해 주세요.');
+  }
+  if (response.status === 404) {
+    return new Error(`GitHub 사용자 "${CONFIG.githubUsername}"를 찾을 수 없습니다.`);
+  }
+  return new Error(`GitHub 서버가 오류를 돌려주었습니다. (HTTP ${response.status})`);
+};
+
+const fetchProjects = async () => {
+  setProjectsState({ status: 'loading', errorMessage: '' });
+
+  try {
+    const endpoint = `https://api.github.com/users/${CONFIG.githubUsername}/repos?sort=updated&per_page=100`;
+    const response = await fetch(endpoint, {
+      headers: { Accept: 'application/vnd.github+json' },
+    });
+
+    if (!response.ok) {
+      throw createResponseError(response);
+    }
+
+    const data = await response.json();
+    const repos = data
+      .filter(({ fork }) => !fork) // 직접 만든 저장소만
+      .sort((a, b) => b.stargazers_count - a.stargazers_count || new Date(b.pushed_at) - new Date(a.pushed_at))
+      .slice(0, CONFIG.maxProjects)
+      .map(toProject);
+
+    setProjectsState({ status: repos.length > 0 ? 'success' : 'empty', repos });
+  } catch (error) {
+    const message =
+      error instanceof TypeError
+        ? '네트워크에 연결할 수 없습니다. 인터넷 연결을 확인해 주세요.'
+        : error.message;
+    setProjectsState({ status: 'error', repos: [], errorMessage: message });
+  }
+};
+
+// 다시 시도 버튼은 render 때마다 새로 그려지므로, 부모에 한 번만 이벤트를 건다 (이벤트 위임)
+projectsStatus.addEventListener('click', (event) => {
+  if (event.target.closest('[data-action="retry"]')) {
+    fetchProjects();
+  }
+});
+
+fetchProjects();
+
+/* 8. 문의 폼 유효성 검사 ---------------------------------------------------
+   흐름: input/submit 이벤트 → formState(values, errors, touched) 변경
+         → renderField()가 에러 문구와 테두리 색을 상태에 맞게 표시/숨김 */
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const MESSAGE_MIN = 10;
+const FIELDS = ['name', 'email', 'message'];
+
+const validators = {
+  name: (value) => {
+    if (!value) return '이름을 입력해 주세요.';
+    if (value.length < 2) return '이름은 2자 이상 입력해 주세요.';
+    return '';
+  },
+  email: (value) => {
+    if (!value) return '이메일을 입력해 주세요.';
+    if (!EMAIL_PATTERN.test(value)) return '이메일 형식이 올바르지 않습니다. 예: name@example.com';
+    return '';
+  },
+  message: (value) => {
+    if (!value) return '메시지를 입력해 주세요.';
+    if (value.length < MESSAGE_MIN) return `메시지는 ${MESSAGE_MIN}자 이상 입력해 주세요. (지금 ${value.length}자)`;
+    return '';
+  },
+};
+
+const createEmptyFields = (initialValue) =>
+  Object.fromEntries(FIELDS.map((field) => [field, initialValue]));
+
+const formState = {
+  values: createEmptyFields(''),
+  errors: createEmptyFields(''),
+  touched: createEmptyFields(false),
+  submitted: false,
+};
+
+const validateField = (field) => {
+  formState.errors[field] = validators[field](formState.values[field].trim());
+};
+
+const renderField = (field) => {
+  const input = contactForm.elements[field];
+  const errorEl = document.querySelector(`#${field}-error`);
+  const { touched, errors } = formState;
+  const message = touched[field] ? errors[field] : '';
+  const isValid = touched[field] && !errors[field];
+
+  errorEl.textContent = message;
+  input.classList.toggle('is-invalid', Boolean(message));
+  input.classList.toggle('is-valid', isValid);
+  input.setAttribute('aria-invalid', String(Boolean(message)));
+};
+
+const renderCharCount = () => {
+  const { length } = formState.values.message;
+  messageCount.textContent = `${length} / 500`;
+};
+
+const renderFormSuccess = (name = '') => {
+  if (formState.submitted) {
+    formSuccess.textContent = `${name}님, 메시지가 접수되었습니다. 감사합니다! (데모 폼이라 실제로 전송되지는 않습니다)`;
+    formSuccess.classList.add('show');
+  } else {
+    formSuccess.textContent = '';
+    formSuccess.classList.remove('show');
+  }
+};
+
+// 입력할 때마다 값을 상태에 반영하고, 이미 한 번 건드린 칸이면 바로 다시 검사한다
+contactForm.addEventListener('input', (event) => {
+  const { name: field, value } = event.target;
+  if (!FIELDS.includes(field)) return;
+
+  formState.values[field] = value;
+  validateField(field);
+  if (formState.submitted) {
+    formState.submitted = false;
+    renderFormSuccess();
+  }
+  if (field === 'message') renderCharCount();
+  renderField(field);
+});
+
+// 칸을 벗어날 때(focusout) 처음으로 "건드린 칸"으로 표시한다
+contactForm.addEventListener('focusout', (event) => {
+  const { name: field } = event.target;
+  if (!FIELDS.includes(field) || !formState.values[field]) return;
+
+  formState.touched[field] = true;
+  validateField(field);
+  renderField(field);
+});
+
+contactForm.addEventListener('submit', (event) => {
+  event.preventDefault(); // 페이지 새로고침(기본 제출 동작)을 막는다
+
+  FIELDS.forEach((field) => {
+    formState.touched[field] = true;
+    validateField(field);
+    renderField(field);
+  });
+
+  const firstInvalid = FIELDS.find((field) => formState.errors[field]);
+  if (firstInvalid) {
+    contactForm.elements[firstInvalid].focus();
+    return;
+  }
+
+  const name = formState.values.name.trim();
+
+  // 성공: 상태를 처음으로 되돌리고 성공 메시지를 그린다
+  contactForm.reset();
+  FIELDS.forEach((field) => {
+    formState.values[field] = '';
+    formState.errors[field] = '';
+    formState.touched[field] = false;
+    renderField(field);
+  });
+  formState.submitted = true;
+  renderCharCount();
+  renderFormSuccess(name); // textContent로 넣으므로 따로 이스케이프할 필요가 없다
+});
+
+/* 9. 기타 ------------------------------------------------------------------ */
+yearEl.textContent = new Date().getFullYear();
