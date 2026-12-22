@@ -673,6 +673,31 @@ main:focus {
   color: var(--color-primary);
 }
 
+/* 타이핑 효과: 글자 수가 바뀌어도 아래 내용이 흔들리지 않게 한 줄 높이를 잡아 둔다 */
+.hero__role {
+  min-height: 1.3em;
+}
+
+.typing__text {
+  font-style: italic;
+}
+
+.typing__caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  background-color: var(--color-primary);
+  vertical-align: -0.12em;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 .hero__desc {
   max-width: 32rem;
   color: var(--color-text-muted);
@@ -1327,6 +1352,65 @@ main:focus {
   text-underline-offset: 3px;
 }
 
+/* 언어 필터 버튼 (Flexbox로 줄바꿈하며 나열) */
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.project-filters[hidden] {
+  display: none;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+/* 지금 고른 필터: aria-pressed="true" */
+.filter-btn[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.filter-btn__count {
+  min-width: 1.5em;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-alt);
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+
+.filter-btn[aria-pressed="true"] .filter-btn__count {
+  background-color: var(--color-on-primary);
+  color: var(--color-primary);
+}
+
+.state--empty .btn {
+  margin-top: var(--space-2);
+}
+
 /* 언어 색 점: 인라인 스타일 대신 data-lang 속성으로 색을 고른다 */
 .lang-dot {
   width: 9px;
@@ -1612,6 +1696,27 @@ main:focus {
 
 .form-success.show {
   display: flex;
+}
+
+/* 실제 전송(Formspree)이 실패했을 때의 안내. 내용이 없으면 숨긴다 */
+.form-error {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-sm);
+  color: var(--color-error);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.form-error:empty {
+  display: none;
+}
+
+.btn:disabled {
+  cursor: progress;
+  opacity: 0.7;
+  transform: none;
+  box-shadow: none;
 }
 
 /* 성공: 짝짝 박수 치며 튀어 오르는 하프 물범 */
