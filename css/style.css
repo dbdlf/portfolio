@@ -31,13 +31,12 @@
   --color-footer-bg: #0c1d2e;
   --color-footer-text: #f3f8fc;
 
-  /* 하프 물범 캐릭터 색: 하얀 털은 연한 파란 테두리 + 그림자로 밝은 배경에서도 보이게 한다 */
-  --seal-skin: #ffffff;
-  --seal-belly: #edf4fa;
-  --seal-outline: #8fa9c0;
-  --seal-muzzle: #ffffff;
-  --seal-line: #15212e;
-  --seal-whisker: #7b8fa3;
+  /* 하프 물범 캐릭터 색: 하얀 몸은 고른 두께의 짙은 테두리로 밝은 배경에서도 보이게 한다 */
+  --seal-skin: #f7f9fb;
+  --seal-belly: #e8f0f7;
+  --seal-outline: #45525f;
+  --seal-line: #1a232d;
+  --seal-whisker: #8394a5;
   --seal-cheek: rgba(255, 140, 165, 0.5);
   --seal-tear: #5ab4ea;
   --seal-ball: var(--color-coral);
@@ -111,12 +110,11 @@
   --color-footer-bg: #060c15;
   --color-footer-text: #e8f1f8;
 
-  --seal-skin: #f6fafd;
-  --seal-belly: #e6eff7;
-  --seal-outline: #7f9ab3;
-  --seal-muzzle: #ffffff;
-  --seal-line: #0b1320;
-  --seal-whisker: #6f849a;
+  --seal-skin: #f2f6fa;
+  --seal-belly: #e0eaf3;
+  --seal-outline: #5d6e80;
+  --seal-line: #121a24;
+  --seal-whisker: #7d8fa1;
   --seal-cheek: rgba(255, 150, 175, 0.55);
   --seal-tear: #8fd0f2;
   --seal-ice: #dbeefa;
@@ -260,38 +258,15 @@ main:focus {
   filter: drop-shadow(0 3px 4px var(--seal-shadow));
 }
 
-.s-skin,
-.s-muzzle {
-  stroke: var(--seal-outline);
-  stroke-linejoin: round;
-}
-
 .s-skin {
   fill: var(--seal-skin);
-  stroke-width: 2.5;
+  stroke: var(--seal-outline);
+  stroke-width: 3;
+  stroke-linejoin: round;
 }
 
 .s-belly {
   fill: var(--seal-belly);
-}
-
-.s-tuft {
-  fill: none;
-  stroke: var(--seal-outline);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
-
-.s-muzzle {
-  fill: var(--seal-muzzle);
-  stroke-width: 1.8;
-}
-
-.s-whisker {
-  fill: none;
-  stroke: var(--seal-whisker);
-  stroke-width: 1.4;
-  stroke-linecap: round;
 }
 
 .s-nose,
@@ -315,7 +290,7 @@ main:focus {
 .s-line {
   fill: none;
   stroke: var(--seal-line);
-  stroke-width: 2.5;
+  stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }

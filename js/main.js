@@ -336,8 +336,8 @@ const createSeal = ({ face = 'calm', flippers = 'down', className = '', extra = 
 // 로딩 때 하프 물범이 머리 위에 올려 균형을 잡는 공
 const sealBall = `
   <g class="seal__ball">
-    <circle class="s-ball" cx="60" cy="9" r="10"/>
-    <path class="s-ball-band" d="M57 -0.5q-3 9.5 0 19h6q3-9.5 0-19z"/>
+    <circle class="s-ball" cx="60" cy="3" r="10"/>
+    <path class="s-ball-band" d="M57 -6.5q-3 9.5 0 19h6q3-9.5 0-19z"/>
   </g>`;
 
 // 프로젝트 객체 하나 → 카드 HTML 문자열 (템플릿 리터럴). index는 01, 02… 번호 표시에 쓴다
