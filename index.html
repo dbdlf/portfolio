@@ -15,61 +15,114 @@
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
-  <!-- 하프 물범 캐릭터 부품 모음(SVG 스프라이트): 직접 그린 하얀 아기 하프 물범. 몸·표정·앞지느러미를 <use>로 조립해 쓴다.
-       색은 CSS 변수(--seal-*)를 따르므로 다크 모드에서도 같이 바뀐다. 화면에는 보이지 않는다. -->
+  <!-- 하프 물범 캐릭터 부품 모음(SVG 스프라이트): 주인이 만든 캐릭터 시트("설계도 종이배 모자를 쓴 하프물범")를 보고 직접 그렸다.
+       크림색 몸 + 굵은 남색 외곽선 + 남색 종이배 모자. 자세(pose)마다 symbol 하나, 모자는 따로 얹어 흔들 수 있게 했다.
+       색은 CSS 변수(--seal-*)를 따른다. 화면에는 보이지 않는다. -->
   <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="seal-body" viewBox="0 0 120 120">
-      <path class="s-skin" d="M60 14c-22 0-34 18-35 40-1 14-6 25-12 37-5 10 1 21 14 21h66c13 0 19-11 14-21-6-12-11-23-12-37-1-22-13-40-35-40z"/>
-      <ellipse class="s-belly" cx="60" cy="99" rx="27" ry="11"/>
-      <circle class="s-dot" cx="49" cy="59" r="0.9"/>
-      <circle class="s-dot" cx="46" cy="62" r="0.9"/>
-      <circle class="s-dot" cx="71" cy="59" r="0.9"/>
-      <circle class="s-dot" cx="74" cy="62" r="0.9"/>
-      <path class="s-nose" d="M57 54.5h6q1.2 0 .4 1.1l-2.6 2.6q-.8.8-1.6 0l-2.6-2.6q-.8-1.1.4-1.1z"/>
+    <!-- 종이배 모자: 가운데 뾰족한 삼각형 + 위가 넓은 챙 + 밝은 접힌 면과 얇은 접힘 선 -->
+    <symbol id="seal-hat" viewBox="-4 -4 128 82" overflow="visible">
+      <path class="s-hat" d="M26 46L54 0l40 40z"/>
+      <path class="s-facet" d="M54 0l40 40-30 4z"/>
+      <path class="s-fold" d="M54 6l8 36M50 10L32 42"/>
+      <path class="s-hat" d="M0 26l38 14 54-2 28-18-20 50-80 2z"/>
+      <path class="s-facet" d="M92 38l28-18-11 30z"/>
+      <path class="s-fold" d="M8 34l14 36M112 28l-10 40M12 46l96-4"/>
     </symbol>
-    <symbol id="seal-face-calm" viewBox="0 0 120 120">
-      <ellipse class="s-cheek" cx="35" cy="60" rx="5.5" ry="3.2"/>
-      <ellipse class="s-cheek" cx="85" cy="60" rx="5.5" ry="3.2"/>
-      <circle class="s-ink" cx="43" cy="50" r="3.8"/>
-      <circle class="s-ink" cx="77" cy="50" r="3.8"/>
-      <circle class="s-shine" cx="44.3" cy="48.7" r="1.2"/>
-      <circle class="s-shine" cx="78.3" cy="48.7" r="1.2"/>
-      <path class="s-line" d="M54.5 61q2.75 2.8 5.5 0q2.75 2.8 5.5 0"/>
+
+    <!-- 인사: 앞을 보고 앉은 몸 + 배 위에 올린 앞지느러미 (흔드는 지느러미는 따로) -->
+    <symbol id="seal-hello" viewBox="0 0 160 160" overflow="visible">
+      <path class="s-skin" d="M24 156c-6-44 12-98 58-98 44 2 60 52 54 98z"/>
+      <path class="s-shade" d="M28 156c14-14 92-14 106 0z"/>
+      <path class="s-line s-line--outline" d="M118 108c-14 4-22 20-14 34 4 4 10 2 12-4"/>
+      <ellipse class="s-ink" cx="64" cy="100" rx="4.8" ry="6"/>
+      <ellipse class="s-ink" cx="100" cy="98" rx="4.8" ry="6"/>
+      <ellipse class="s-ink" cx="83" cy="106" rx="3.2" ry="2.3"/>
+      <path class="s-line" d="M75.5 111q3.75 4 7.5 0q3.75 4 7.5 0"/>
     </symbol>
-    <symbol id="seal-face-happy" viewBox="0 0 120 120">
-      <ellipse class="s-cheek" cx="35" cy="60" rx="6" ry="3.6"/>
-      <ellipse class="s-cheek" cx="85" cy="60" rx="6" ry="3.6"/>
-      <path class="s-line" d="M38.5 51q4.5-5.5 9 0M72.5 51q4.5-5.5 9 0"/>
-      <path class="s-mouth" d="M55 60.5q5 7.5 10 0z"/>
+
+    <!-- 쉬기·걷기에 쓰는 옆모습 몸: 오른쪽 위에 머리, 왼쪽 아래로 몸과 두 갈래 꼬리 -->
+    <symbol id="seal-walk" viewBox="0 0 160 160" overflow="visible">
+      <path class="s-skin" d="M42 126c-10-8-24-12-34-8 4 8 14 12 24 13-8 4-12 12-9 18 12-2 20-9 25-15z"/>
+      <path class="s-skin" d="M30 130c4-22 26-32 42-48 12-14 24-24 42-24 22 0 34 18 32 42-2 26-18 44-42 44H48c-10 0-18-6-18-14z"/>
+      <path class="s-shade" d="M50 144c24-10 60-8 86-20-6 12-18 20-32 20z"/>
+      <path class="s-skin" d="M118 132c6 8 16 12 26 10-2-9-10-14-20-15z"/>
+      <path class="s-skin" d="M70 138c-6 6-8 14-4 17 7-1 11-8 12-15z"/>
+      <ellipse class="s-ink" cx="106" cy="92" rx="4.4" ry="5.6"/>
+      <ellipse class="s-ink" cx="131" cy="88" rx="4.4" ry="5.6"/>
+      <ellipse class="s-ink" cx="122" cy="99" rx="3" ry="2.1"/>
+      <path class="s-line" d="M114.5 104q3.5 3.8 7 0q3.5 3.8 7 0"/>
     </symbol>
-    <symbol id="seal-face-sad" viewBox="0 0 120 120">
-      <ellipse class="s-cheek" cx="35" cy="61" rx="5" ry="3"/>
-      <ellipse class="s-cheek" cx="85" cy="61" rx="5" ry="3"/>
-      <path class="s-line" d="M37 44l9-3M83 44l-9-3"/>
-      <circle class="s-ink" cx="43" cy="51" r="3.6"/>
-      <circle class="s-ink" cx="77" cy="51" r="3.6"/>
-      <circle class="s-shine" cx="44.2" cy="49.8" r="1.1"/>
-      <circle class="s-shine" cx="78.2" cy="49.8" r="1.1"/>
-      <path class="s-tear" d="M80 56q3.5 5 0 7q-3.5-2 0-7z"/>
-      <path class="s-line" d="M55 65q5-4.5 10 0"/>
+
+    <!-- 일하기: 배를 깔고 엎드려 종이(설계도)를 보고 있다 -->
+    <symbol id="seal-work" viewBox="0 0 160 160" overflow="visible">
+      <path class="s-paper" d="M8 140l34-8 16 10-34 9z"/>
+      <path class="s-skin" d="M132 118c8-8 16-14 24-12-2 8-8 12-14 14 8 2 12 8 10 15-9-2-15-7-19-11z"/>
+      <path class="s-skin" d="M22 112c0-28 20-44 44-42 22 2 32 18 46 28 12 8 24 10 30 16 2 10-10 20-28 20H42c-12 0-20-8-20-22z"/>
+      <path class="s-shade" d="M58 134c26-8 56-6 84-20 0 12-12 20-28 20z"/>
+      <path class="s-skin" d="M44 124c-4 8-12 14-22 14 1-8 8-14 18-16z"/>
+      <ellipse class="s-ink" cx="44" cy="104" rx="4.4" ry="5.4"/>
+      <ellipse class="s-ink" cx="70" cy="106" rx="4.4" ry="5.4"/>
+      <ellipse class="s-ink" cx="57" cy="113" rx="3" ry="2.1"/>
+      <path class="s-line" d="M50 118q3.5 3.8 7 0q3.5 3.8 7 0"/>
     </symbol>
-    <symbol id="seal-face-sleepy" viewBox="0 0 120 120">
-      <ellipse class="s-cheek" cx="35" cy="60" rx="5.5" ry="3.2"/>
-      <ellipse class="s-cheek" cx="85" cy="60" rx="5.5" ry="3.2"/>
-      <path class="s-line" d="M38.5 50q4.5 4.5 9 0M72.5 50q4.5 4.5 9 0"/>
-      <circle class="s-mouth" cx="60" cy="63" r="2"/>
+
+    <!-- 궁금: 고개를 갸웃하고 앞지느러미를 턱에 댄 몸 (걱정하는 입) -->
+    <symbol id="seal-curious" viewBox="0 0 160 160" overflow="visible">
+      <path class="s-skin" d="M124 138c8-6 18-8 26-4-4 6-10 9-17 9 6 4 8 10 4 14-8-2-13-8-15-12z"/>
+      <path class="s-skin" d="M30 156c-8-44 6-96 48-98 42-2 58 42 56 72-1 12-6 22-14 26z"/>
+      <path class="s-shade" d="M34 156c16-14 68-14 84-2z"/>
+      <path class="s-skin" d="M112 146c-14-2-26-14-24-26 4-4 9-2 11 4 2 8 7 14 13 22z"/>
+      <ellipse class="s-ink" cx="62" cy="100" rx="4.6" ry="5.8"/>
+      <ellipse class="s-ink" cx="96" cy="95" rx="4.6" ry="5.8"/>
+      <ellipse class="s-ink" cx="80" cy="105" rx="3.2" ry="2.3"/>
+      <path class="s-line" d="M71 115q4-4 9-1t9-1"/>
+      <path class="s-line" d="M54 86l10-3M91 80l10 1"/>
     </symbol>
-    <symbol id="seal-flippers-down" viewBox="0 0 120 120">
-      <path class="s-skin" d="M22 74c-8 5-13 13-11 20 7 0 12-6 13-13z"/>
-      <path class="s-skin" d="M98 74c8 5 13 13 11 20-7 0-12-6-13-13z"/>
+
+    <!-- 뛰기: 눈을 꼭 감고 입을 벌린 채 지느러미를 번쩍 든 몸 -->
+    <symbol id="seal-jump" viewBox="0 0 160 160" overflow="visible">
+      <path class="s-skin" d="M72 146c-8 4-12 10-10 15 7 0 12-4 14-8 2 4 7 8 14 8 2-5-2-11-10-15z"/>
+      <path class="s-skin" d="M60 118c-14-2-28-12-32-26 10-4 24 6 32 18z"/>
+      <path class="s-skin" d="M100 118c14-2 28-12 32-26-10-4-24 6-32 18z"/>
+      <path class="s-skin" d="M56 148c-14-32-12-86 24-90 36 4 38 58 24 90-8 6-40 6-48 0z"/>
+      <path class="s-shade" d="M60 148c10-9 30-9 40 0-9 4-31 4-40 0z"/>
+      <path class="s-line" d="M62 86l8 5-8 5M98 86l-8 5 8 5"/>
+      <ellipse class="s-ink" cx="80" cy="96" rx="2.8" ry="2"/>
+      <path class="s-mouth" d="M74 102c0-2 12-2 12 0 0 8-3 11-6 11s-6-3-6-11z"/>
     </symbol>
-    <symbol id="seal-flippers-up" viewBox="0 0 120 120">
-      <path class="s-skin" d="M26 64c-8-6-13-16-11-23 7 1 12 9 13 17z"/>
-      <path class="s-skin" d="M94 64c8-6 13-16 11-23-7 1-12 9-13 17z"/>
+
+    <!-- 빼꼼: 가장자리 너머로 머리와 두 앞지느러미만 내밀었다 -->
+    <symbol id="seal-peek" viewBox="0 0 160 160" overflow="visible">
+      <path class="s-skin" d="M34 132c0-36 18-54 46-54s46 18 46 54z"/>
+      <path class="s-skin" d="M32 134c-2-10 10-15 20-9 5 4 3 10-3 10z"/>
+      <path class="s-skin" d="M128 134c2-10-10-15-20-9-5 4-3 10 3 10z"/>
+      <path class="s-edge" d="M8 134h144"/>
+      <ellipse class="s-ink" cx="65" cy="108" rx="4.4" ry="5.6"/>
+      <ellipse class="s-ink" cx="95" cy="108" rx="4.4" ry="5.6"/>
+      <ellipse class="s-ink" cx="80" cy="115" rx="3" ry="2.2"/>
+      <path class="s-line" d="M73 120q3.5 4 7 0q3.5 4 7 0"/>
     </symbol>
-    <symbol id="seal-flippers-clap" viewBox="0 0 120 120">
-      <path class="s-skin" d="M33 92c6-8 18-10 25-5-4 6-17 9-25 5z"/>
-      <path class="s-skin" d="M87 92c-6-8-18-10-25-5 4 6 17 9 25 5z"/>
+
+    <!-- 잠: 남색 종이배 안에서 몸을 말고 잠들었다 -->
+    <symbol id="seal-sleep" viewBox="0 0 160 160" overflow="visible">
+      <path class="s-hat" d="M44 94l38-34 38 30z"/>
+      <path class="s-skin" d="M22 104c-2-30 22-50 56-48 34 2 54 22 56 44z"/>
+      <path class="s-shade" d="M98 62c18 6 30 18 34 34l-16 2c-2-14-8-26-18-36z"/>
+      <path class="s-line" d="M40 84q5 4 10 0M60 87q5 4 10 0"/>
+      <ellipse class="s-ink" cx="56" cy="94" rx="2.6" ry="1.8"/>
+      <path class="s-hat" d="M4 90l46 18 60-2 46-22-34 60H38z"/>
+      <path class="s-facet" d="M110 106l46-22-24 44z"/>
+      <path class="s-fold" d="M80 108l2 34M12 94l30 44M150 88l-26 50M20 104l116-4"/>
+      <path class="s-skin" d="M96 98c10 6 14 18 8 28-9-1-13-14-12-26z"/>
+    </symbol>
+
+    <!-- 40px용 얼굴: 얼굴 + 모자만 -->
+    <symbol id="seal-face" viewBox="0 0 64 64" overflow="visible">
+      <ellipse class="s-skin s-skin--small" cx="32" cy="45" rx="23" ry="16"/>
+      <use href="#seal-hat" x="7" y="5" width="50" height="32"/>
+      <ellipse class="s-ink" cx="24" cy="46" rx="2.4" ry="3"/>
+      <ellipse class="s-ink" cx="40" cy="46" rx="2.4" ry="3"/>
+      <ellipse class="s-ink" cx="32" cy="50" rx="1.8" ry="1.3"/>
     </symbol>
   </svg>
 
@@ -130,19 +183,15 @@
         </div>
 
         <aside class="now-card reveal" aria-label="요즘의 임유정">
-          <!-- 하프 물범: 라이트 모드에서는 앞지느러미를 흔들고, 다크 모드에서는 달빛 아래 얼음 위에서 졸고 있다 (장식) -->
-          <svg class="seal seal--hero" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-            <path class="seal__moon" d="M14 2a12 12 0 1 0 13 19 10 10 0 1 1-13-19z"/>
-            <path class="seal__floe" d="M2 112l12-7h92l12 7-7 8H9z"/>
-            <use href="#seal-body" width="120" height="120"/>
-            <path class="s-skin" d="M22 74c-8 5-13 13-11 20 7 0 12-6 13-13z"/>
-            <g class="seal__wave">
-              <path class="s-skin" d="M95 66c9-5 15-14 15-21-7-1-14 6-17 15z"/>
-            </g>
-            <path class="s-skin seal__rest-flipper" d="M98 74c8 5 13 13 11 20-7 0-12-6-13-13z"/>
-            <use class="seal__face--awake" href="#seal-face-happy" width="120" height="120"/>
-            <use class="seal__face--sleepy" href="#seal-face-sleepy" width="120" height="120"/>
-            <text class="seal__zz" x="94" y="34">z<tspan dx="1" dy="-12">Z</tspan></text>
+          <!-- 하프 물범 (장식): 라이트 모드에서는 '인사' 자세로 앞지느러미를 흔들고, 다크 모드에서는 '잠' 자세로 종이배 안에서 잔다 -->
+          <svg class="seal seal--hero seal--hello" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+            <use href="#seal-hello" width="160" height="160"/>
+            <g class="seal__wave"><path class="s-skin" d="M42 116c-16-6-26-26-20-42 10-2 18 16 24 34z"/></g>
+            <g transform="rotate(-6 82 40)"><g class="seal__hat"><use href="#seal-hat" x="22" y="4" width="120" height="76.9"/></g></g>
+          </svg>
+          <svg class="seal seal--hero seal--sleep" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+            <use href="#seal-sleep" width="160" height="160"/>
+            <text class="seal__zz" x="112" y="50">z<tspan dx="2" dy="-14">Z</tspan></text>
           </svg>
           <p class="now-card__label"><span class="now-card__dot" aria-hidden="true"></span>요즘의 나</p>
           <dl class="now-card__list">
@@ -197,10 +246,10 @@
         <div class="about">
           <figure class="about__photo reveal">
             <img src="images/profile.svg" alt="임유정의 프로필 일러스트: 책과 노트북을 앞에 두고 웃고 있는 사람" width="320" height="400">
-            <svg class="seal seal--about" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-              <use href="#seal-body" width="120" height="120"/>
-              <use href="#seal-flippers-down" width="120" height="120"/>
-              <use href="#seal-face-calm" width="120" height="120"/>
+            <!-- 프로필 그림 아래에 엎드려 설계도를 보는 하프 물범 ('일하기' 자세, 장식) -->
+            <svg class="seal seal--about" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+              <use href="#seal-work" width="160" height="160"/>
+              <g transform="rotate(6 56 56)"><g class="seal__hat"><use href="#seal-hat" x="4" y="26" width="104" height="66.6"/></g></g>
             </svg>
             <figcaption class="about__caption">임유정 <span>Yujung Lim · @dbdlf</span></figcaption>
           </figure>
@@ -383,10 +432,9 @@
           <button type="submit" class="btn btn--primary btn--block" id="form-submit">보내기</button>
           <p class="form-error" id="form-error" role="alert"></p>
           <div class="form-success" id="form-success" role="status">
-            <svg class="seal seal--success" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-              <use href="#seal-body" width="120" height="120"/>
-              <use href="#seal-flippers-clap" width="120" height="120"/>
-              <use href="#seal-face-happy" width="120" height="120"/>
+            <svg class="seal seal--success" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+              <use href="#seal-jump" width="160" height="160"/>
+              <g transform="rotate(-4 80 44)"><g class="seal__hat"><use href="#seal-hat" x="36" y="20" width="90" height="57.7"/></g></g>
             </svg>
             <p class="form-success__text" id="form-success-text"></p>
           </div>
@@ -420,12 +468,10 @@
   </footer>
 
   <button type="button" class="scroll-top" id="scroll-top" aria-label="맨 위로 이동">
-    <!-- 지느러미를 번쩍 든 하프 물범 + 작은 위쪽 화살표: 누르면 맨 위로 쑥 -->
+    <!-- 작은 위쪽 화살표 + 40px용 하프 물범 얼굴(얼굴과 모자만): 누르면 맨 위로 -->
     <svg class="scroll-top__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6l-6 6h12z"/></svg>
-    <svg class="seal seal--top" viewBox="10 14 100 106" aria-hidden="true" focusable="false">
-      <use href="#seal-body" width="120" height="120"/>
-      <use href="#seal-flippers-up" width="120" height="120"/>
-      <use href="#seal-face-happy" width="120" height="120"/>
+    <svg class="seal seal--top" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <use href="#seal-face" width="64" height="64"/>
     </svg>
   </button>
 </body>

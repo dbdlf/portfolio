@@ -1,18 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-labelledby="t">
   <title id="t">책과 노트북을 앞에 두고 웃고 있는 사람 일러스트</title>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#d9edf5"/>
-      <stop offset="1" stop-color="#a9d3e5"/>
-    </linearGradient>
-  </defs>
-  <rect width="320" height="400" fill="url(#bg)"/>
+  <rect width="320" height="400" fill="#cfd4e2"/>
   <!-- 배경 장식: 해 + 창틀 선 -->
-  <circle cx="246" cy="92" r="46" fill="#f2f9fc"/>
-  <path d="M0 300h320" stroke="#86bdd3" stroke-width="2"/>
+  <circle cx="246" cy="92" r="46" fill="#f6f1e4"/>
+  <path d="M0 300h320" stroke="#b1b8cc" stroke-width="2"/>
   <!-- 몸 -->
-  <path d="M60 400c0-70 44-114 100-114s100 44 100 114z" fill="#1d5f8f"/>
-  <path d="M132 292c8 22 48 22 56 0" fill="none" stroke="#164a70" stroke-width="5" stroke-linecap="round"/>
+  <path d="M60 400c0-70 44-114 100-114s100 44 100 114z" fill="#1e2a4a"/>
+  <path d="M132 292c8 22 48 22 56 0" fill="none" stroke="#2e3d66" stroke-width="5" stroke-linecap="round"/>
   <!-- 목 -->
   <rect x="145" y="236" width="30" height="40" rx="12" fill="#e9b493"/>
   <!-- 얼굴 -->
@@ -30,11 +24,11 @@
   <!-- 입 -->
   <path d="M148 222c7 8 17 8 24 0" fill="none" stroke="#2a211c" stroke-width="4" stroke-linecap="round"/>
   <!-- 책 더미 -->
-  <rect x="20" y="344" width="96" height="16" rx="3" fill="#0e6a74"/>
-  <rect x="28" y="360" width="88" height="16" rx="3" fill="#eef5f8"/>
-  <rect x="16" y="376" width="104" height="18" rx="3" fill="#0f2433"/>
+  <rect x="20" y="344" width="96" height="16" rx="3" fill="#34477a"/>
+  <rect x="28" y="360" width="88" height="16" rx="3" fill="#f6f1e4"/>
+  <rect x="16" y="376" width="104" height="18" rx="3" fill="#141b2e"/>
   <!-- 노트북 -->
-  <path d="M206 360h94l10 30H196z" fill="#0f2433"/>
-  <rect x="214" y="320" width="80" height="44" rx="5" fill="#1d3445"/>
-  <circle cx="254" cy="342" r="6" fill="#d3eaf4"/>
+  <path d="M206 360h94l10 30H196z" fill="#141b2e"/>
+  <rect x="214" y="320" width="80" height="44" rx="5" fill="#26355e"/>
+  <circle cx="254" cy="342" r="6" fill="#e9e1cc"/>
 </svg>
