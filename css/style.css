@@ -24,6 +24,7 @@
   --color-accent-soft: #dcebe0;
   --color-error: #b42318;
   --color-success: #2f7a4f;
+  --color-error-soft: #fbe6e2;
   --color-success-soft: #e1f0e5;
   --color-header-scrolled: rgba(246, 242, 235, 0.86);
   --color-blob: rgba(192, 73, 43, 0.12);
@@ -88,6 +89,7 @@
   --color-accent-soft: rgba(143, 194, 160, 0.14);
   --color-error: #ff8a7a;
   --color-success: #7fd19b;
+  --color-error-soft: rgba(255, 138, 122, 0.12);
   --color-success-soft: rgba(127, 209, 155, 0.12);
   --color-header-scrolled: rgba(20, 18, 15, 0.85);
   --color-blob: rgba(240, 135, 95, 0.12);
@@ -290,6 +292,12 @@ main:focus {
   width: 100%;
 }
 
+.btn:disabled {
+  opacity: 0.65;
+  cursor: progress;
+  transform: none;
+}
+
 .icon-btn {
   display: inline-flex;
   align-items: center;
@@ -344,15 +352,8 @@ main:focus {
 }
 
 .logo__mark {
-  display: inline-grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
-  font-family: var(--font-serif);
-  font-weight: 700;
+  width: 40px;
+  height: 40px;
   transition: transform var(--transition);
 }
 
@@ -553,6 +554,21 @@ main:focus {
   color: var(--color-primary);
 }
 
+/* 타이핑 커서 */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  background-color: var(--color-primary);
+  vertical-align: -0.12em;
+  animation: blink-caret 1s step-end infinite;
+}
+
+@keyframes blink-caret {
+  50% { opacity: 0; }
+}
+
 .hero__desc {
   max-width: 32rem;
   color: var(--color-text-muted);
@@ -567,8 +583,107 @@ main:focus {
 }
 
 /* 요즘의 나 카드 */
+/* 카드 위에 엎드린 물범: 카드 위쪽 테두리에 앞발을 걸친다 */
+.seal-spot {
+  position: absolute;
+  right: var(--space-5);
+  bottom: calc(100% - 9px);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.seal {
+  width: 176px;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.seal__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.seal__body {
+  transform-origin: 180px 170px;
+  transition: transform var(--transition);
+}
+
+.seal:hover .seal__body {
+  transform: scale(1.03, 0.96);
+}
+
+.seal__tail {
+  transform-origin: 322px 142px;
+  animation: wag 2.6s ease-in-out infinite;
+}
+
+@keyframes wag {
+  50% { transform: rotate(-10deg); }
+}
+
+.seal__eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink-eyes 4.5s infinite;
+}
+
+@keyframes blink-eyes {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+
+/* 쓰다듬으면 JS가 .is-happy를 붙인다: 웃는 눈 + 말랑말랑 */
+.seal__eyes--happy,
+.seal.is-happy .seal__eyes--open {
+  display: none;
+}
+
+.seal.is-happy .seal__eyes--happy {
+  display: inline;
+}
+
+.seal.is-happy .seal__body {
+  animation: squish 0.4s ease-in-out 2;
+}
+
+.seal.is-happy .seal__tail {
+  animation-duration: 0.4s;
+}
+
+@keyframes squish {
+  50% { transform: scale(1.06, 0.88); }
+}
+
+.seal-bubble {
+  position: relative;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.seal-bubble::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 4px);
+  right: -5px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--color-border);
+  border-width: 1px 1px 0 0;
+  background-color: var(--color-surface);
+  transform: rotate(45deg);
+}
+
 .now-card {
   position: relative;
+  margin-top: 60px; /* 물범이 앉을 자리 */
   padding: var(--space-6);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -961,6 +1076,40 @@ main:focus {
 }
 
 /* 10. Projects (Grid: auto-fit + minmax) --------------------------------- */
+/* 언어 필터: 고른 버튼은 aria-pressed="true"로 구분한다 */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.filters:empty {
+  display: none;
+}
+
+.filter-btn {
+  min-height: 42px;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.filter-btn[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
@@ -971,6 +1120,8 @@ main:focus {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  width: 100%;
+  max-width: 34rem; /* 필터 결과가 한 장이어도 지나치게 넓어지지 않게 */
   padding: var(--space-5) var(--space-5) var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -1157,24 +1308,14 @@ main:focus {
   margin-top: var(--space-2);
 }
 
-.state__icon {
-  width: 40px;
-  height: 40px;
-  fill: currentColor;
-  color: var(--color-text-muted);
+.state__seal {
+  width: 120px;
 }
 
-.state--error .state__icon {
-  color: var(--color-error);
-}
-
+/* 스피너: 동그란 물범이 데굴데굴 구른다 */
 .spinner {
-  width: 40px;
-  height: 40px;
-  border: 3px solid var(--color-primary-soft);
-  border-top-color: var(--color-primary);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  width: 72px;
+  animation: spin 1.6s linear infinite;
 }
 
 @keyframes spin {
@@ -1207,6 +1348,11 @@ main:focus {
 .contact__link:hover {
   gap: var(--space-3);
   color: var(--color-primary);
+}
+
+.contact__seal {
+  width: 150px;
+  margin-top: var(--space-6);
 }
 
 .contact-form {
@@ -1285,7 +1431,7 @@ main:focus {
   line-height: 1.5;
 }
 
-.form-success {
+.form-status {
   display: none;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--color-success);
@@ -1296,7 +1442,13 @@ main:focus {
   font-weight: 700;
 }
 
-.form-success.show {
+.form-status.is-error {
+  border-color: var(--color-error);
+  background-color: var(--color-error-soft);
+  color: var(--color-error);
+}
+
+.form-status.show {
   display: block;
 }
 
@@ -1312,6 +1464,19 @@ main:focus {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
+}
+
+/* 물범이 아래 구분선 위로 고개를 내민다 */
+.footer__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.footer__seal {
+  width: clamp(104px, 22vw, 190px);
+  margin-bottom: calc(-1 * var(--space-6));
 }
 
 .footer__motto {

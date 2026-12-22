@@ -19,7 +19,7 @@
   <header class="site-header" id="site-header">
     <nav class="navbar container" aria-label="주 메뉴">
       <a href="#hero" class="logo" aria-label="임유정 홈으로">
-        <span class="logo__mark" aria-hidden="true">임</span>
+        <img class="logo__mark" src="images/favicon.svg" alt="" width="40" height="40">
         <span class="logo__text">임유정<span class="logo__en">Yujung Lim</span></span>
       </a>
 
@@ -54,7 +54,11 @@
             안녕하세요,<br>
             <span class="highlight">임유정</span>입니다.
           </h1>
-          <p class="hero__role reveal"><em>AI Engineer</em>, in progress.</p>
+          <!-- 타이핑 문구는 글자가 계속 바뀌므로, 스크린 리더에는 고정 문장만 읽힌다 -->
+          <p class="hero__role reveal">
+            <span class="visually-hidden">AI Engineer, in progress.</span>
+            <span aria-hidden="true"><em id="typing-text">AI Engineer, in progress.</em><span class="caret"></span></span>
+          </p>
           <p class="hero__desc reveal">
             인공지능을 전공하며 NLP와 LLM 서비스를 모델부터 실제 운영까지 만드는 엔지니어를 목표로 공부하고 있습니다.
           </p>
@@ -68,6 +72,11 @@
         </div>
 
         <aside class="now-card reveal" aria-label="요즘의 임유정">
+          <!-- 카드 위에 엎드린 아기 하프물범: 누르면 말풍선과 표정이 바뀐다 -->
+          <div class="seal-spot">
+            <p class="seal-bubble" id="seal-bubble" role="status">쓰다듬어 주세요</p>
+            <button type="button" class="seal" id="seal-button" aria-label="아기 하프물범 쓰다듬기"><svg class="seal__svg" viewBox="0 0 392 178" aria-hidden="true"><g class="seal__body"><g class="seal__tail"><path d="M322,132C332,100 352,86 364,94C373,102 364,116 350,126C368,120 380,128 376,140C370,152 346,152 322,148Z" fill="#fffdf9" stroke="#4a3830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M20,122C8,54 52,12 116,12C170,12 200,38 224,62C268,72 312,96 338,132C346,152 330,164 300,164L58,164C34,164 24,146 20,122Z" fill="#fffdf9" stroke="#4a3830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(112 88) scale(1)"><ellipse cx="-64" cy="19" rx="14" ry="8.5" fill="#f6a99b" opacity=".75"/><path d="M-69,22l3,-6M-62,22l3,-6" stroke="#d9705c" stroke-width="2" stroke-linecap="round"/><ellipse cx="64" cy="19" rx="14" ry="8.5" fill="#f6a99b" opacity=".75"/><path d="M59,22l3,-6M66,22l3,-6" stroke="#d9705c" stroke-width="2" stroke-linecap="round"/><path d="M-46,-27q6,-5 12,-3M46,-27q-6,-5 -12,-3" fill="none" stroke="#4a3830" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><g class="seal__eyes seal__eyes--open"><ellipse cx="-40" cy="0" rx="10" ry="11.5" fill="#4a3830"/><circle cx="-43" cy="-4.5" r="3.8" fill="#fff"/><circle cx="-36.5" cy="4.5" r="1.8" fill="#fff"/><ellipse cx="40" cy="0" rx="10" ry="11.5" fill="#4a3830"/><circle cx="37" cy="-4.5" r="3.8" fill="#fff"/><circle cx="43.5" cy="4.5" r="1.8" fill="#fff"/></g><g class="seal__eyes--happy"><path d="M-50,5q10,-13 20,0" fill="none" stroke="#4a3830" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30,5q10,-13 20,0" fill="none" stroke="#4a3830" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><ellipse cx="0" cy="11" rx="6.5" ry="4.8" fill="#4a3830"/><path d="M-10,17q5,8 10,0q5,8 10,0" fill="none" stroke="#4a3830" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><ellipse cx="66" cy="160" rx="20" ry="11.5" transform="rotate(-8 66 160)" fill="#fffdf9" stroke="#4a3830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="170" cy="161" rx="20" ry="11.5" transform="rotate(8 170 161)" fill="#fffdf9" stroke="#4a3830" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></svg></button>
+          </div>
           <p class="now-card__label"><span class="now-card__dot" aria-hidden="true"></span>요즘의 나</p>
           <dl class="now-card__list">
             <div class="now-card__row">
@@ -120,7 +129,7 @@
 
         <div class="about">
           <figure class="about__photo reveal">
-            <img src="images/profile.svg" alt="임유정의 프로필 일러스트: 책과 노트북을 앞에 두고 웃고 있는 사람" width="320" height="400">
+            <img src="images/profile.svg" alt="임유정의 프로필 그림: 목도리를 두르고 책과 노트북 앞에 앉은 아기 하프물범" width="320" height="400">
             <figcaption class="about__caption">임유정 <span>Yujung Lim · @dbdlf</span></figcaption>
           </figure>
 
@@ -249,9 +258,11 @@
         <header class="section__header reveal">
           <p class="section__eyebrow"><span class="section__num">03</span>Projects</p>
           <h2 class="section__title" id="projects-title">만들어 온 것들</h2>
-          <p class="section__desc" id="projects-meta">GitHub에 공개된 저장소를 불러옵니다.</p>
+          <p class="section__desc" id="projects-meta" role="status">GitHub에 공개된 저장소를 불러옵니다.</p>
         </header>
 
+        <!-- 언어별 필터 버튼이 그려지는 곳 -->
+        <div class="filters" id="project-filters" role="group" aria-label="언어별로 프로젝트 거르기"></div>
         <!-- 로딩/에러/빈 상태 메시지가 그려지는 곳 -->
         <div class="projects-status" id="projects-status" aria-live="polite"></div>
         <!-- 성공 상태의 카드 목록이 그려지는 곳 -->
@@ -273,6 +284,7 @@
             github.com/dbdlf
             <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14z"/></svg>
           </a>
+          <img class="contact__seal" src="images/seal-mail.svg" alt="편지를 안고 있는 아기 하프물범" width="240" height="220">
         </header>
 
         <form class="contact-form reveal" id="contact-form" novalidate>
@@ -297,8 +309,8 @@
             <p class="field-error" id="message-error" aria-live="polite"></p>
           </div>
 
-          <button type="submit" class="btn btn--primary btn--block">보내기</button>
-          <p class="form-success" id="form-success" role="status"></p>
+          <button type="submit" class="btn btn--primary btn--block" id="form-submit">보내기</button>
+          <p class="form-status" id="form-status" role="status"></p>
         </form>
       </div>
     </section>
@@ -307,7 +319,10 @@
   <!-- Footer: 좌우명 + 저작권 + 소셜 링크 -->
   <footer class="site-footer">
     <div class="container footer__inner">
-      <p class="footer__motto">&ldquo;Una.&rdquo;</p>
+      <div class="footer__top">
+        <p class="footer__motto">&ldquo;Una.&rdquo;</p>
+        <img class="footer__seal" src="images/seal-peek.svg" alt="선 위로 고개를 내민 아기 하프물범" width="240" height="150">
+      </div>
       <div class="footer__bottom">
         <p class="footer__copy">&copy; <span id="year">2026</span> 임유정. HTML, CSS, JavaScript로 만들었습니다.</p>
         <ul class="social-list">

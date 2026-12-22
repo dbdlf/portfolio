@@ -12,8 +12,16 @@ const CONFIG = {
   navScrollThreshold: 60, // 이 높이(px) 이상 스크롤하면 네비게이션 배경이 바뀐다
   scrollTopThreshold: 300, // 이 높이(px) 이상 스크롤하면 맨 위로 버튼이 나타난다
   revealThreshold: 0.2, // 요소가 20% 보이면 스크롤 애니메이션을 시작한다
-  maxProjects: 12, // Projects 섹션에 보여 줄 최대 카드 수
   themeStorageKey: 'portfolio-theme',
+  // Hero에서 한 글자씩 나타날 문구와 속도(ms)
+  typingPhrases: ['AI Engineer, in progress.', 'Learning NLP & LLM.', 'From model to service.'],
+  typingSpeed: 110,
+  erasingSpeed: 50,
+  typingPause: 1800,
+  // Formspree에서 폼을 만들면 나오는 주소 https://formspree.io/f/abcdwxyz 의 마지막 부분.
+  // 비워 두면 메일을 보내지 않는 데모로 동작한다. (공개되어도 되는 값이라 비밀 키가 아니다)
+  formspreeId: '',
+  formTimeout: 15000,
 };
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,13 +38,20 @@ const projectsSection = document.querySelector('#projects');
 const projectsMeta = document.querySelector('#projects-meta');
 const projectsStatus = document.querySelector('#projects-status');
 const projectsGrid = document.querySelector('#projects-grid');
+const projectFilters = document.querySelector('#project-filters');
 const contactForm = document.querySelector('#contact-form');
-const formSuccess = document.querySelector('#form-success');
+const formSubmit = document.querySelector('#form-submit');
+const formStatus = document.querySelector('#form-status');
+const typingText = document.querySelector('#typing-text');
+const sealButton = document.querySelector('#seal-button');
+const sealBubble = document.querySelector('#seal-bubble');
 const messageCount = document.querySelector('#message-count');
 const yearEl = document.querySelector('#year');
 
 /* 2. 다크 모드 -------------------------------------------------------------
-   흐름: 토글 클릭 → themeState.theme 변경 + localStorage 저장 → renderTheme()
+   흐름: 토글 클릭 → themeState.saved 변경 + localStorage 저장 → renderTheme()
+         시스템 설정 변경 → themeState.system 변경 → renderTheme()
+   사용자가 직접 고른 값(saved)이 있으면 그것을, 없으면 시스템 설정을 따른다.
    CSS는 [data-theme="dark"]의 변수 값만 바꾸므로 전체 화면 색이 한 번에 바뀐다. */
 const readSavedTheme = () => {
   try {
@@ -54,12 +69,19 @@ const saveTheme = (theme) => {
   }
 };
 
+const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+const toThemeName = (isDark) => (isDark ? 'dark' : 'light');
+
+const savedTheme = readSavedTheme();
 const themeState = {
-  theme: readSavedTheme() === 'dark' ? 'dark' : 'light',
+  saved: ['light', 'dark'].includes(savedTheme) ? savedTheme : null,
+  system: toThemeName(systemDarkQuery.matches),
 };
 
+const getTheme = () => themeState.saved ?? themeState.system;
+
 const renderTheme = () => {
-  const { theme } = themeState;
+  const theme = getTheme();
   const isDark = theme === 'dark';
 
   root.setAttribute('data-theme', theme);
@@ -68,13 +90,19 @@ const renderTheme = () => {
 };
 
 const setTheme = (theme) => {
-  themeState.theme = theme;
+  themeState.saved = theme;
   saveTheme(theme);
   renderTheme();
 };
 
 themeToggle.addEventListener('click', () => {
-  setTheme(themeState.theme === 'dark' ? 'light' : 'dark');
+  setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+});
+
+// 페이지를 보는 중에 시스템 테마가 바뀌면 바로 반영한다 (직접 고른 값이 없을 때만 화면이 바뀐다)
+systemDarkQuery.addEventListener('change', ({ matches }) => {
+  themeState.system = toThemeName(matches);
+  renderTheme();
 });
 
 renderTheme();
@@ -190,10 +218,15 @@ observeReveal(document.querySelectorAll('.reveal'));
 
 /* 7. GitHub 프로젝트 ------------------------------------------------------
    흐름: fetch 시작 → status: loading → 응답에 따라 success / empty / error
-         → renderProjects()가 status에 맞는 화면을 그린다. */
+         → renderProjects()가 status에 맞는 화면을 그린다.
+         필터 버튼 클릭 → filter 변경 → 고른 언어의 카드만 다시 그린다. */
+const ALL_LANGUAGES = '전체';
+const NO_LANGUAGE = '기타'; // GitHub가 언어를 알아내지 못한 저장소(문서 위주)
+
 let projectsState = {
   status: 'idle', // 'idle' | 'loading' | 'success' | 'empty' | 'error'
   repos: [],
+  filter: ALL_LANGUAGES,
   errorMessage: '',
 };
 
@@ -241,11 +274,9 @@ const icons = {
   external: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14zM5 5h6v2H6v11h11v-5h2v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>',
   star: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>',
   fork: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3a3 3 0 0 0-1 5.83V9a4 4 0 0 0 4 4h1v2.17a3 3 0 1 0 2 0V13h1a4 4 0 0 0 4-4v-.17A3 3 0 1 0 16 8.83V9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-.17A3 3 0 0 0 7 3zm0 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm10 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-5 12a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>',
-  alert: '<svg class="state__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2zm0-4h-2V7h2z"/></svg>',
-  folder: '<svg class="state__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm2 0v13h14V7h-8.8l-2-2z"/></svg>',
 };
 
-// 프로젝트 객체 하나 → 카드 HTML 문자열 (템플릿 리터럴). index는 01, 02… 번호 표시에 쓴다
+// 프로젝트 객체 하나 → 카드 HTML 문자열 (템플릿 리터럴)
 const createProjectCard = ({ name, description, url, homepage, language, stars, forks, pushedAt }, index) => `
   <article class="project-card reveal">
     <div class="project-card__top">
@@ -273,16 +304,61 @@ const createProjectCard = ({ name, description, url, homepage, language, stars, 
   </article>
 `;
 
+const getLanguage = ({ language }) => language ?? NO_LANGUAGE;
+
+// 저장소 목록에서 언어별 개수를 세어, 많은 순서로 필터 버튼을 만든다
+const renderFilters = () => {
+  const { status, repos, filter } = projectsState;
+  if (status !== 'success') {
+    projectFilters.innerHTML = '';
+    return;
+  }
+
+  const counts = new Map();
+  repos.map(getLanguage).forEach((language) => {
+    counts.set(language, (counts.get(language) ?? 0) + 1);
+  });
+  const languages = [...counts].sort(
+    ([langA, countA], [langB, countB]) => (langA === NO_LANGUAGE) - (langB === NO_LANGUAGE) || countB - countA,
+  );
+
+  projectFilters.innerHTML = [[ALL_LANGUAGES, repos.length], ...languages]
+    .map(
+      ([language, count]) => `
+        <button type="button" class="filter-btn" data-language="${escapeHTML(language)}" aria-pressed="${language === filter}">
+          ${escapeHTML(language)} ${count}
+        </button>`,
+    )
+    .join('');
+};
+
+// 고른 언어의 카드만 그린다. 버튼은 새로 만들지 않고 눌림 표시만 바꿔서 키보드 초점을 지킨다
+const renderFilteredProjects = () => {
+  const { repos, filter } = projectsState;
+  const visibleRepos = repos.filter((repo) => filter === ALL_LANGUAGES || getLanguage(repo) === filter);
+
+  projectFilters.querySelectorAll('.filter-btn').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.language === filter));
+  });
+  projectsGrid.innerHTML = visibleRepos.map(createProjectCard).join('');
+  projectsMeta.textContent =
+    filter === ALL_LANGUAGES
+      ? `GitHub의 공개 저장소 ${repos.length}개를 스타 수 순으로 보여 줍니다. (포크 제외)`
+      : `${filter} 저장소 ${visibleRepos.length}개를 보여 줍니다. (전체 ${repos.length}개)`;
+  observeReveal(projectsGrid.querySelectorAll('.reveal'));
+};
+
 const renderProjects = () => {
-  const { status, repos, errorMessage } = projectsState;
+  const { status, errorMessage } = projectsState;
   projectsSection.setAttribute('aria-busy', String(status === 'loading'));
+  renderFilters();
 
   switch (status) {
     case 'loading':
       projectsGrid.innerHTML = '';
       projectsStatus.innerHTML = `
         <div class="state state--loading">
-          <span class="spinner" aria-hidden="true"></span>
+          <img class="spinner" src="images/seal-ball.svg" alt="데굴데굴 구르는 아기 하프물범" width="72" height="72">
           <p class="state__title">프로젝트를 불러오는 중...</p>
         </div>`;
       break;
@@ -291,7 +367,7 @@ const renderProjects = () => {
       projectsGrid.innerHTML = '';
       projectsStatus.innerHTML = `
         <div class="state state--error" role="alert">
-          ${icons.alert}
+          <img class="state__seal" src="images/seal-sad.svg" alt="울고 있는 아기 하프물범" width="120" height="107">
           <p class="state__title">프로젝트를 불러올 수 없습니다</p>
           <p class="state__desc">${escapeHTML(errorMessage)}</p>
           <button type="button" class="btn btn--primary" data-action="retry">다시 시도</button>
@@ -302,7 +378,7 @@ const renderProjects = () => {
       projectsGrid.innerHTML = '';
       projectsStatus.innerHTML = `
         <div class="state state--empty">
-          ${icons.folder}
+          <img class="state__seal" src="images/seal-sleep.svg" alt="엎드려 자는 아기 하프물범" width="120" height="66">
           <p class="state__title">표시할 프로젝트가 없습니다</p>
           <p class="state__desc">공개 저장소가 생기면 여기에 카드로 나타납니다.</p>
         </div>`;
@@ -311,9 +387,7 @@ const renderProjects = () => {
 
     case 'success':
       projectsStatus.innerHTML = '';
-      projectsGrid.innerHTML = repos.map((repo, index) => createProjectCard(repo, index)).join('');
-      projectsMeta.textContent = `GitHub의 공개 저장소 ${repos.length}개를 스타 수 순으로 보여 줍니다. (포크 제외)`;
-      observeReveal(projectsGrid.querySelectorAll('.reveal'));
+      renderFilteredProjects();
       break;
 
     default:
@@ -357,10 +431,9 @@ const fetchProjects = async () => {
     const repos = data
       .filter(({ fork }) => !fork) // 직접 만든 저장소만
       .sort((a, b) => b.stargazers_count - a.stargazers_count || new Date(b.pushed_at) - new Date(a.pushed_at))
-      .slice(0, CONFIG.maxProjects)
       .map(toProject);
 
-    setProjectsState({ status: repos.length > 0 ? 'success' : 'empty', repos });
+    setProjectsState({ status: repos.length > 0 ? 'success' : 'empty', repos, filter: ALL_LANGUAGES });
   } catch (error) {
     const message =
       error instanceof TypeError
@@ -377,11 +450,21 @@ projectsStatus.addEventListener('click', (event) => {
   }
 });
 
+projectFilters.addEventListener('click', (event) => {
+  const button = event.target.closest('.filter-btn');
+  if (!button) return;
+
+  projectsState = { ...projectsState, filter: button.dataset.language };
+  renderFilteredProjects();
+});
+
 fetchProjects();
 
-/* 8. 문의 폼 유효성 검사 ---------------------------------------------------
+/* 8. 문의 폼 유효성 검사 & 전송 --------------------------------------------
    흐름: input/submit 이벤트 → formState(values, errors, touched) 변경
-         → renderField()가 에러 문구와 테두리 색을 상태에 맞게 표시/숨김 */
+         → renderField()가 에러 문구와 테두리 색을 상태에 맞게 표시/숨김
+         검사 통과 → status: sending → Formspree 응답에 따라 success / error
+         → renderFormStatus()가 버튼과 결과 문구를 그린다. */
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MESSAGE_MIN = 10;
 const FIELDS = ['name', 'email', 'message'];
@@ -411,7 +494,8 @@ const formState = {
   values: createEmptyFields(''),
   errors: createEmptyFields(''),
   touched: createEmptyFields(false),
-  submitted: false,
+  status: 'idle', // 'idle' | 'sending' | 'success' | 'error'
+  statusMessage: '',
 };
 
 const validateField = (field) => {
@@ -436,13 +520,44 @@ const renderCharCount = () => {
   messageCount.textContent = `${length} / 500`;
 };
 
-const renderFormSuccess = (name = '') => {
-  if (formState.submitted) {
-    formSuccess.textContent = `${name}님, 메시지가 접수되었습니다. 감사합니다! (데모 폼이라 실제로 전송되지는 않습니다)`;
-    formSuccess.classList.add('show');
-  } else {
-    formSuccess.textContent = '';
-    formSuccess.classList.remove('show');
+const renderFormStatus = () => {
+  const { status, statusMessage } = formState;
+  const isSending = status === 'sending';
+
+  formSubmit.disabled = isSending;
+  formSubmit.textContent = isSending ? '보내는 중...' : '보내기';
+  formStatus.textContent = statusMessage; // textContent라서 이름에 태그가 섞여 있어도 안전하다
+  formStatus.classList.toggle('show', Boolean(statusMessage));
+  formStatus.classList.toggle('is-error', status === 'error');
+};
+
+const setFormStatus = (status, statusMessage = '') => {
+  formState.status = status;
+  formState.statusMessage = statusMessage;
+  renderFormStatus();
+};
+
+const resetForm = () => {
+  contactForm.reset();
+  FIELDS.forEach((field) => {
+    formState.values[field] = '';
+    formState.errors[field] = '';
+    formState.touched[field] = false;
+    renderField(field);
+  });
+  renderCharCount();
+};
+
+// Formspree로 보낸다. Accept 헤더를 넣어야 안내 페이지로 넘어가지 않고 JSON으로 답이 온다
+const sendMessage = async (formData) => {
+  const response = await fetch(`https://formspree.io/f/${CONFIG.formspreeId}`, {
+    method: 'POST',
+    headers: { Accept: 'application/json' },
+    body: formData,
+    signal: AbortSignal.timeout(CONFIG.formTimeout),
+  });
+  if (!response.ok) {
+    throw new Error(`Formspree 응답 오류 (HTTP ${response.status})`);
   }
 };
 
@@ -453,10 +568,7 @@ contactForm.addEventListener('input', (event) => {
 
   formState.values[field] = value;
   validateField(field);
-  if (formState.submitted) {
-    formState.submitted = false;
-    renderFormSuccess();
-  }
+  if (['success', 'error'].includes(formState.status)) setFormStatus('idle');
   if (field === 'message') renderCharCount();
   renderField(field);
 });
@@ -471,8 +583,9 @@ contactForm.addEventListener('focusout', (event) => {
   renderField(field);
 });
 
-contactForm.addEventListener('submit', (event) => {
+contactForm.addEventListener('submit', async (event) => {
   event.preventDefault(); // 페이지 새로고침(기본 제출 동작)을 막는다
+  if (formState.status === 'sending') return; // 두 번 보내지 않는다
 
   FIELDS.forEach((field) => {
     formState.touched[field] = true;
@@ -488,18 +601,80 @@ contactForm.addEventListener('submit', (event) => {
 
   const name = formState.values.name.trim();
 
-  // 성공: 상태를 처음으로 되돌리고 성공 메시지를 그린다
-  contactForm.reset();
-  FIELDS.forEach((field) => {
-    formState.values[field] = '';
-    formState.errors[field] = '';
-    formState.touched[field] = false;
-    renderField(field);
-  });
-  formState.submitted = true;
-  renderCharCount();
-  renderFormSuccess(name); // textContent로 넣으므로 따로 이스케이프할 필요가 없다
+  if (!CONFIG.formspreeId) {
+    resetForm();
+    setFormStatus('success', `${name}님, 입력을 확인했습니다. 감사합니다! (아직 메일 연결 전이라 실제로 전송되지는 않습니다)`);
+    return;
+  }
+
+  const formData = new FormData(contactForm);
+  setFormStatus('sending');
+  try {
+    await sendMessage(formData);
+    resetForm();
+    setFormStatus('success', `${name}님, 메시지를 보냈습니다. 감사합니다!`);
+  } catch (error) {
+    console.warn('메시지 전송 실패:', error);
+    // 적은 내용은 지우지 않고 그대로 둔다
+    setFormStatus('error', '메시지를 보내지 못했습니다. 적은 내용은 그대로 있으니 잠시 뒤에 다시 보내 주세요.');
+  }
 });
 
-/* 9. 기타 ------------------------------------------------------------------ */
+/* 9. 타이핑 효과 -----------------------------------------------------------
+   흐름: 타이머 → typingState(문구 번호, 글자 수, 지우는 중인지) 변경 → 글자 다시 그리기 */
+const typingState = { phraseIndex: 0, length: 0, isErasing: false };
+
+const renderTyping = () => {
+  // Array.from으로 나누면 한글·이모지도 한 글자씩 정확히 잘린다
+  const letters = Array.from(CONFIG.typingPhrases[typingState.phraseIndex]);
+  typingText.textContent = letters.slice(0, typingState.length).join('');
+};
+
+const stepTyping = () => {
+  const { typingPhrases, typingSpeed, erasingSpeed, typingPause } = CONFIG;
+  const fullLength = Array.from(typingPhrases[typingState.phraseIndex]).length;
+  let delay = typingState.isErasing ? erasingSpeed : typingSpeed;
+
+  if (!typingState.isErasing && typingState.length === fullLength) {
+    typingState.isErasing = true; // 다 썼으면 잠시 보여 준 뒤 지우기 시작
+    delay = typingPause;
+  } else if (typingState.isErasing && typingState.length === 0) {
+    typingState.isErasing = false; // 다 지웠으면 다음 문구로
+    typingState.phraseIndex = (typingState.phraseIndex + 1) % typingPhrases.length;
+  } else {
+    typingState.length += typingState.isErasing ? -1 : 1;
+  }
+
+  renderTyping();
+  setTimeout(stepTyping, delay);
+};
+
+// 움직임 줄이기 설정이면 HTML에 적힌 첫 문구를 그대로 둔다
+if (!prefersReducedMotion) stepTyping();
+
+/* 10. 물범 쓰다듬기 --------------------------------------------------------
+   흐름: 물범 클릭 → sealState 변경 → 말풍선 문구와 표정 변경 */
+const SEAL_LINES = ['뀨!', '기분 좋아요', '한 번 더 해 주세요', '프로젝트도 보고 가세요'];
+const sealState = { petCount: 0, isHappy: false };
+let sealTimer = null;
+
+const renderSeal = () => {
+  const { petCount, isHappy } = sealState;
+  sealButton.classList.toggle('is-happy', isHappy);
+  if (petCount > 0) sealBubble.textContent = SEAL_LINES[(petCount - 1) % SEAL_LINES.length];
+};
+
+sealButton.addEventListener('click', () => {
+  sealState.petCount += 1;
+  sealState.isHappy = true;
+  renderSeal();
+
+  clearTimeout(sealTimer);
+  sealTimer = setTimeout(() => {
+    sealState.isHappy = false;
+    renderSeal();
+  }, 1600);
+});
+
+/* 11. 기타 ------------------------------------------------------------------ */
 yearEl.textContent = new Date().getFullYear();
