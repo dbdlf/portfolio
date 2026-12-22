@@ -9,45 +9,43 @@
 :root {
   color-scheme: light;
 
-  /* 색상: 얼음 바다의 낮 (본문 글자 대비 15:1, 흐린 글자 6.2:1, 버튼 6.8:1) */
-  --color-bg: #f3f8fc;
-  --color-surface: #ffffff;
-  --color-surface-alt: #e6f0f7;
-  --color-text: #0e2236;
-  --color-text-muted: #4a5f73;
-  --color-border: #d3e2ee;
-  --color-primary: #1d5f8f;
-  --color-primary-hover: #164a70;
-  --color-primary-soft: #dcebf6;
-  --color-on-primary: #ffffff;
-  --color-accent: #0e6a74;
-  --color-accent-soft: #d9eff1;
-  --color-coral: #e88a9e;
-  --color-error: #b42318;
-  --color-success: #1d7550;
-  --color-success-soft: #e1f2ea;
-  --color-header-scrolled: rgba(243, 248, 252, 0.86);
-  --color-blob: rgba(29, 95, 143, 0.1);
-  --color-footer-bg: #0c1d2e;
-  --color-footer-text: #f3f8fc;
+  /* 색상: 캐릭터 시트의 연보라 회색 바탕 + 깊은 남색 글자·버튼 + 크림색 포인트 (대비 수치는 README 9절) */
+  --color-bg: #e3e6ef;
+  --color-surface: #d5d9e5;
+  --color-surface-alt: #dadeea;
+  --color-text: #1b2236;
+  --color-text-muted: #444d66;
+  --color-border: #b8bfd1;
+  --color-primary: #1e2a4a;
+  --color-primary-hover: #2e3d66;
+  --color-primary-soft: #f3ead3;
+  --color-on-primary: #f6f1e4;
+  --color-accent: #34467c;
+  --color-accent-soft: #c6cde3;
+  --color-highlight: #8a6a2c;
+  --color-error: #9e2417;
+  --color-success: #1c6443;
+  --color-success-soft: #cfe5d8;
+  --color-header-scrolled: rgba(227, 230, 239, 0.88);
+  --color-blob: rgba(30, 42, 74, 0.08);
+  --color-footer-bg: #1b2236;
+  --color-footer-text: #f6f1e4;
 
-  /* 하프 물범 캐릭터 색: 하얀 몸은 고른 두께의 짙은 테두리로 밝은 배경에서도 보이게 한다 */
-  --seal-skin: #f7f9fb;
-  --seal-belly: #e8f0f7;
-  --seal-outline: #45525f;
-  --seal-line: #1a232d;
-  --seal-whisker: #8394a5;
-  --seal-cheek: rgba(255, 140, 165, 0.5);
-  --seal-tear: #5ab4ea;
-  --seal-ball: var(--color-coral);
-  --seal-ice: #e9f5fc;
-  --seal-moon: #fff1b8;
-  --seal-shadow: rgba(30, 70, 110, 0.22);
+  /* 하프 물범 캐릭터 색: 크림색 몸 + 고른 두께의 짙은 남색 외곽선 + 남색 종이배 모자. 그라데이션 없이 평평한 색만 쓴다 */
+  --seal-skin: #f6f1e4;
+  --seal-shade: #e6dcc4;
+  --seal-outline: #1b2236;
+  --seal-ink: #141821;
+  --seal-hat: #26355e;
+  --seal-facet: #34477a;
+  --seal-fold: #8c9bc4;
+  --seal-paper: #fbf8ef;
+  --seal-halo: transparent;
 
-  /* 그림자 (차가운 바닷물 기운) */
-  --shadow-sm: 0 1px 2px rgba(20, 50, 80, 0.06), 0 1px 3px rgba(20, 50, 80, 0.05);
-  --shadow-md: 0 8px 20px rgba(20, 50, 80, 0.08), 0 2px 6px rgba(20, 50, 80, 0.04);
-  --shadow-lg: 0 20px 44px rgba(20, 50, 80, 0.14), 0 6px 12px rgba(20, 50, 80, 0.06);
+  /* 그림자 (남색 기운) */
+  --shadow-sm: 0 1px 2px rgba(27, 34, 54, 0.07), 0 1px 3px rgba(27, 34, 54, 0.05);
+  --shadow-md: 0 8px 20px rgba(27, 34, 54, 0.09), 0 2px 6px rgba(27, 34, 54, 0.05);
+  --shadow-lg: 0 20px 44px rgba(27, 34, 54, 0.15), 0 6px 12px rgba(27, 34, 54, 0.06);
 
   /* 글꼴 (Google Fonts, 불러오지 못하면 시스템 글꼴) */
   --font-sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
@@ -88,37 +86,30 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* 극야의 얼음 바다 (본문 글자 대비 16:1, 흐린 글자 8.4:1, 버튼 9.9:1) */
-  --color-bg: #0b1320;
-  --color-surface: #121d2c;
-  --color-surface-alt: #0f1826;
-  --color-text: #e8f1f8;
-  --color-text-muted: #9db0c3;
-  --color-border: #22344a;
-  --color-primary: #8cc8f0;
-  --color-primary-hover: #b0dbf6;
-  --color-primary-soft: rgba(140, 200, 240, 0.15);
-  --color-on-primary: #08182a;
-  --color-accent: #8fdbe0;
-  --color-accent-soft: rgba(143, 219, 224, 0.14);
-  --color-coral: #ffa3b6;
-  --color-error: #ff8a7a;
-  --color-success: #7fd19b;
-  --color-success-soft: rgba(127, 209, 155, 0.12);
-  --color-header-scrolled: rgba(11, 19, 32, 0.85);
-  --color-blob: rgba(140, 200, 240, 0.1);
-  --color-footer-bg: #060c15;
-  --color-footer-text: #e8f1f8;
+  /* 깊은 남색 밤 (캐릭터 시트의 보드 색) + 크림색 글자 */
+  --color-bg: #0f1524;
+  --color-surface: #18213a;
+  --color-surface-alt: #131b2f;
+  --color-text: #f3eee2;
+  --color-text-muted: #aeb5cb;
+  --color-border: #2c3758;
+  --color-primary: #f2e6c9;
+  --color-primary-hover: #fff6de;
+  --color-primary-soft: rgba(242, 230, 201, 0.16);
+  --color-on-primary: #141b2e;
+  --color-accent: #aabef0;
+  --color-accent-soft: rgba(170, 190, 240, 0.14);
+  --color-highlight: #e9d6a6;
+  --color-error: #ff9a8c;
+  --color-success: #8ed8a9;
+  --color-success-soft: rgba(142, 216, 169, 0.12);
+  --color-header-scrolled: rgba(15, 21, 36, 0.86);
+  --color-blob: rgba(170, 190, 240, 0.08);
+  --color-footer-bg: #0a0f1b;
+  --color-footer-text: #f3eee2;
 
-  --seal-skin: #f2f6fa;
-  --seal-belly: #e0eaf3;
-  --seal-outline: #5d6e80;
-  --seal-line: #121a24;
-  --seal-whisker: #7d8fa1;
-  --seal-cheek: rgba(255, 150, 175, 0.55);
-  --seal-tear: #8fd0f2;
-  --seal-ice: #dbeefa;
-  --seal-shadow: rgba(140, 200, 240, 0.25);
+  /* 남색 외곽선·모자가 밤 배경에 묻히지 않게 크림색 테두리 빛을 살짝 두른다 */
+  --seal-halo: rgba(246, 241, 228, 0.55);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
   --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.45);
@@ -252,65 +243,100 @@ main:focus {
   overflow: hidden;
 }
 
-/* 하프 물범 캐릭터: 부품 색은 모두 --seal-* 변수. 하얀 몸이 배경에 묻히지 않게 연한 그림자를 깐다 */
+/* 하프 물범 캐릭터: 부품 색은 모두 --seal-* 변수. 다크 모드에서는 크림색 테두리 빛(--seal-halo)을 두른다 */
 .seal {
   overflow: visible;
-  filter: drop-shadow(0 3px 4px var(--seal-shadow));
+  filter: drop-shadow(0 0 1.5px var(--seal-halo));
 }
 
 .s-skin {
   fill: var(--seal-skin);
   stroke: var(--seal-outline);
-  stroke-width: 3;
+  stroke-width: 4;
   stroke-linejoin: round;
 }
 
-.s-belly {
-  fill: var(--seal-belly);
+.s-skin--small {
+  stroke-width: 3;
 }
 
-.s-nose,
+.s-shade {
+  fill: var(--seal-shade);
+}
+
 .s-ink {
-  fill: var(--seal-line);
+  fill: var(--seal-ink);
 }
 
-.s-dot {
-  fill: var(--seal-whisker);
-}
-
-.s-shine,
-.s-ball-band {
-  fill: #ffffff;
-}
-
-.s-cheek {
-  fill: var(--seal-cheek);
-}
-
-.s-line {
+.s-line,
+.s-line--outline {
   fill: none;
-  stroke: var(--seal-line);
-  stroke-width: 2.2;
+  stroke: var(--seal-ink);
+  stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
+.s-line--outline {
+  stroke: var(--seal-outline);
+  stroke-width: 4;
+}
+
 .s-mouth {
-  fill: var(--seal-cheek);
-  stroke: var(--seal-line);
-  stroke-width: 2.2;
+  fill: var(--seal-ink);
+  stroke: var(--seal-ink);
+  stroke-width: 1.5;
   stroke-linejoin: round;
 }
 
-.s-tear {
-  fill: var(--seal-tear);
+.s-hat {
+  fill: var(--seal-hat);
+  stroke: var(--seal-outline);
+  stroke-width: 4;
+  stroke-linejoin: round;
 }
 
-.s-ball {
-  fill: var(--seal-ball);
-  stroke: var(--seal-line);
-  stroke-width: 2.2;
+.s-facet {
+  fill: var(--seal-facet);
+}
+
+.s-fold {
+  fill: none;
+  stroke: var(--seal-fold);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.s-paper {
+  fill: var(--seal-paper);
+  stroke: var(--seal-outline);
+  stroke-width: 3;
   stroke-linejoin: round;
+}
+
+.s-edge {
+  fill: none;
+  stroke: var(--seal-outline);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* 종이배 모자: 챙 가운데 아래를 축으로 살짝 까딱인다 */
+.seal__hat {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+
+@keyframes hat-wiggle {
+  0%, 70%, 100% {
+    transform: rotate(0deg);
+  }
+  78% {
+    transform: rotate(-6deg);
+  }
+  88% {
+    transform: rotate(4deg);
+  }
 }
 
 .skip-link {
@@ -689,7 +715,7 @@ main:focus {
 /* 요즘의 나 카드 */
 .now-card {
   position: relative;
-  margin-top: var(--space-6); /* 위에 앉은 하프 물범 자리 */
+  margin-top: var(--space-8); /* 위에 앉은 하프 물범 자리 */
   padding: var(--space-6);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -716,38 +742,32 @@ main:focus {
   animation: pulse 2s ease-in-out infinite;
 }
 
-/* 카드 위에 앉아 앞지느러미를 흔드는 하프 물범 */
+/* 카드 위에 앉아 앞지느러미를 흔드는 하프 물범 ('인사'). 다크 모드에서는 종이배 안에서 자는 '잠' 자세로 바뀐다 */
 .seal--hero {
   position: absolute;
-  top: -78px;
+  top: -88px;
   right: var(--space-5);
-  width: 86px;
-  height: 86px;
+  width: 100px;
+  height: 100px;
+}
+
+.seal--hello {
+  transform-origin: 50% 100%;
+  animation: seal-bob 3s ease-in-out infinite;
+}
+
+.seal--hello .seal__hat {
+  animation: hat-wiggle 4s ease-in-out infinite;
 }
 
 .seal__wave {
   transform-box: view-box;
-  transform-origin: 90px 66px;
+  transform-origin: 44px 114px;
   animation: seal-wave 1.6s ease-in-out infinite;
 }
 
-.seal__rest-flipper,
-.seal__face--sleepy,
-.seal__zz,
-.seal__moon,
-.seal__floe {
+.seal--sleep {
   display: none;
-}
-
-.seal__moon {
-  fill: var(--seal-moon);
-}
-
-.seal__floe {
-  fill: var(--seal-ice);
-  stroke: var(--seal-outline);
-  stroke-width: 2;
-  stroke-linejoin: round;
 }
 
 .seal__zz {
@@ -759,23 +779,23 @@ main:focus {
   animation: seal-zz 2.4s ease-in-out infinite;
 }
 
-/* 다크 모드: 달빛 아래 얼음 위에서 꾸벅꾸벅 존다 */
-[data-theme="dark"] .seal__wave,
-[data-theme="dark"] .seal__face--awake {
+[data-theme="dark"] .seal--hello {
   display: none;
 }
 
-[data-theme="dark"] .seal__rest-flipper,
-[data-theme="dark"] .seal__face--sleepy,
-[data-theme="dark"] .seal__zz,
-[data-theme="dark"] .seal__moon,
-[data-theme="dark"] .seal__floe {
-  display: inline;
+[data-theme="dark"] .seal--sleep {
+  display: block;
+  transform-origin: 50% 100%;
+  animation: seal-rock 3.2s ease-in-out infinite;
 }
 
-[data-theme="dark"] .seal--hero {
-  transform-origin: 50% 100%;
-  animation: seal-doze 3s ease-in-out infinite;
+@keyframes seal-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
 }
 
 @keyframes seal-wave {
@@ -783,10 +803,10 @@ main:focus {
     transform: rotate(0deg);
   }
   15%, 45% {
-    transform: rotate(-24deg);
+    transform: rotate(18deg);
   }
   30% {
-    transform: rotate(8deg);
+    transform: rotate(-8deg);
   }
 }
 
@@ -801,12 +821,13 @@ main:focus {
   }
 }
 
-@keyframes seal-doze {
+/* 잠: 종이배가 물결에 흔들리듯 좌우로 살짝 기운다 */
+@keyframes seal-rock {
   0%, 100% {
-    transform: rotate(0deg);
+    transform: rotate(-3deg);
   }
   50% {
-    transform: rotate(-3deg) translateY(1px);
+    transform: rotate(3deg);
   }
 }
 
@@ -878,7 +899,7 @@ main:focus {
 }
 
 .marquee__sep {
-  color: var(--color-coral);
+  color: var(--color-highlight);
   font-size: var(--fs-lg);
   font-style: normal;
 }
@@ -969,18 +990,17 @@ main:focus {
   box-shadow: var(--shadow-md);
 }
 
-/* 프로필 그림 옆에 앉은 하프 물범: 그림에 마우스를 올리면 통통 튄다 */
+/* 프로필 그림 아래에 엎드려 설계도를 보는 하프 물범 ('일하기'): 그림에 마우스를 올리면 모자를 까딱인다 */
 .seal--about {
   position: absolute;
-  right: -22px;
-  bottom: 48px;
-  width: 76px;
-  height: 76px;
-  filter: drop-shadow(0 4px 6px var(--seal-shadow));
+  right: -30px;
+  bottom: 30px;
+  width: 104px;
+  height: 104px;
 }
 
-.about__photo:hover .seal--about {
-  animation: seal-hop 0.6s ease-out 2;
+.about__photo:hover .seal--about .seal__hat {
+  animation: hat-wiggle 0.9s ease-in-out;
 }
 
 .about__caption {
@@ -1446,8 +1466,8 @@ main:focus {
 }
 
 .state .seal {
-  width: 88px;
-  height: 88px;
+  width: 104px;
+  height: 104px;
 }
 
 @keyframes seal-hop {
@@ -1462,68 +1482,59 @@ main:focus {
   }
 }
 
-/* 로딩: 스피너 대신 물 위에서 둥실거리며 머리 위 공의 균형을 잡는 하프 물범 */
-.seal-bob {
+/* 로딩: 스피너 대신 땅 위를 뒤뚱뒤뚱 걷는 하프 물범 ('걷기') */
+.seal-walk {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: var(--space-6);
 }
 
-.seal--bob {
-  animation: seal-bob 1.4s ease-in-out infinite;
+.seal--walk {
+  transform-origin: 50% 90%;
+  animation: seal-waddle 0.8s ease-in-out infinite;
 }
 
-.seal__ball {
-  transform-box: fill-box;
+.seal--walk .seal__hat {
+  animation: hat-wiggle 1.6s ease-in-out infinite;
+}
+
+.seal-walk__ground {
+  width: 140px;
+  height: 4px;
+  margin-top: -10px;
+  border-radius: var(--radius-full);
+  background-image: repeating-linear-gradient(90deg, var(--color-border) 0 14px, transparent 14px 22px);
+  animation: ground-scroll 0.8s linear infinite;
+}
+
+@keyframes seal-waddle {
+  0%, 100% {
+    transform: translateX(-4px) rotate(-4deg);
+  }
+  25% {
+    transform: translate(0, -4px) rotate(0deg);
+  }
+  50% {
+    transform: translateX(4px) rotate(4deg);
+  }
+  75% {
+    transform: translate(0, -4px) rotate(0deg);
+  }
+}
+
+@keyframes ground-scroll {
+  to {
+    background-position: -22px 0;
+  }
+}
+
+/* 에러: 고개를 갸웃하고 턱에 지느러미를 댄 하프 물범 ('궁금', 걱정하는 입) */
+.seal--curious {
   transform-origin: 50% 100%;
-  animation: seal-ball 1.4s ease-in-out infinite;
+  animation: seal-tilt 2.6s ease-in-out infinite;
 }
 
-.seal-bob__water {
-  width: 96px;
-  height: 10px;
-  margin-top: -8px;
-  border-radius: 50%;
-  background-color: var(--color-primary-soft);
-  box-shadow: 0 0 0 4px var(--color-blob);
-  animation: seal-ripple 1.4s ease-in-out infinite;
-}
-
-@keyframes seal-bob {
-  0%, 100% {
-    transform: translateY(0) rotate(-3deg);
-  }
-  50% {
-    transform: translateY(-8px) rotate(3deg);
-  }
-}
-
-@keyframes seal-ball {
-  0%, 100% {
-    transform: translateY(0) rotate(-12deg);
-  }
-  50% {
-    transform: translateY(-6px) rotate(12deg);
-  }
-}
-
-@keyframes seal-ripple {
-  0%, 100% {
-    transform: scaleX(1);
-  }
-  50% {
-    transform: scaleX(0.8);
-  }
-}
-
-/* 에러: 눈물을 글썽이며 고개를 갸웃거리는 하프 물범 */
-.seal--sad {
-  transform-origin: 50% 100%;
-  animation: seal-sway 2.6s ease-in-out infinite;
-}
-
-@keyframes seal-sway {
+@keyframes seal-tilt {
   0%, 100% {
     transform: rotate(-3deg);
   }
@@ -1532,26 +1543,9 @@ main:focus {
   }
 }
 
-/* 빈 상태: 물음표 말풍선을 띄운 하프 물범 */
-.state__seal {
-  position: relative;
-}
-
-.state__bubble {
-  position: absolute;
-  top: -6px;
-  right: -22px;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 1.5px solid var(--color-border);
-  border-radius: 50% 50% 50% 4px;
-  background-color: var(--color-bg);
-  color: var(--color-primary);
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  line-height: 1;
+/* 빈 상태: 가장자리 너머로 빼꼼 내다보는 하프 물범 ('빼꼼') */
+.seal--peek .seal__hat {
+  animation: hat-wiggle 3s ease-in-out infinite;
 }
 
 /* 11. Contact & 폼 -------------------------------------------------------- */
@@ -1694,11 +1688,11 @@ main:focus {
   box-shadow: none;
 }
 
-/* 성공: 짝짝 박수 치며 튀어 오르는 하프 물범 */
+/* 성공: 눈을 꼭 감고 지느러미를 번쩍 들며 뛰어오르는 하프 물범 ('뛰기') */
 .seal--success {
   flex-shrink: 0;
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
 }
 
 .form-success.show .seal--success {
@@ -1795,10 +1789,10 @@ main:focus {
   width: 56px;
   height: 56px;
   padding: 0;
-  border: none;
+  border: 2px solid var(--color-primary);
   border-radius: 50%;
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
   box-shadow: var(--shadow-lg);
   opacity: 0;
   visibility: hidden;
@@ -1814,9 +1808,19 @@ main:focus {
   transform: translateY(0);
 }
 
+/* 다크 모드: 남색 모자가 잘 보이게 크림색 버튼으로 */
+[data-theme="dark"] .scroll-top {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
 .scroll-top:hover {
-  background-color: var(--color-primary-hover);
+  background-color: var(--color-primary-soft);
   transform: translateY(-3px);
+}
+
+[data-theme="dark"] .scroll-top:hover {
+  background-color: var(--color-primary-hover);
 }
 
 .scroll-top__arrow {
@@ -1826,12 +1830,14 @@ main:focus {
   fill: currentColor;
 }
 
+/* 40px용 하프 물범 얼굴(얼굴 + 모자) */
 .seal--top {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
+  margin-top: -2px;
 }
 
-/* 마우스를 올리면 하프 물범이 물 위로 솟구치듯 쑥 올라간다 */
+/* 마우스를 올리면 하프 물범이 쑥 솟아오른다 */
 .scroll-top:hover .seal--top,
 .scroll-top:focus-visible .seal--top {
   animation: seal-jump 0.5s ease-out;
@@ -2019,9 +2025,9 @@ main:focus {
   }
 
   .seal--hero {
-    top: -94px;
-    width: 104px;
-    height: 104px;
+    top: -128px;
+    width: 144px;
+    height: 144px;
   }
 
   .about {

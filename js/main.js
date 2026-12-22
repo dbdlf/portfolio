@@ -323,22 +323,27 @@ const icons = {
   fork: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3a3 3 0 0 0-1 5.83V9a4 4 0 0 0 4 4h1v2.17a3 3 0 1 0 2 0V13h1a4 4 0 0 0 4-4v-.17A3 3 0 1 0 16 8.83V9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-.17A3 3 0 0 0 7 3zm0 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm10 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-5 12a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>',
 };
 
-// 하프 물범 캐릭터 SVG: index.html의 스프라이트 부품(몸 + 앞지느러미 + 표정)을 <use>로 조립한다. 장식이므로 aria-hidden
-// extra에는 공 같은 소품 SVG를 넣는다
-const createSeal = ({ face = 'calm', flippers = 'down', className = '', extra = '' } = {}) => `
-  <svg class="seal ${className}" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-    ${extra}
-    <use href="#seal-body" width="120" height="120"/>
-    <use href="#seal-flippers-${flippers}" width="120" height="120"/>
-    <use href="#seal-face-${face}" width="120" height="120"/>
-  </svg>`;
+// 하프 물범 캐릭터 SVG: index.html 스프라이트의 자세(symbol) 하나에 종이배 모자를 얹어 조립한다. 장식이므로 aria-hidden
+// 자세마다 모자 위치가 달라서 [x, y, 너비, 기울기, 회전 중심 x, 회전 중심 y]를 따로 적어 둔다
+const SEAL_HATS = {
+  walk: [60, 8, 104, -8, 112, 40],
+  curious: [16, 10, 112, -16, 74, 44],
+  peek: [18, 26, 124, 0, 80, 52],
+};
 
-// 로딩 때 하프 물범이 머리 위에 올려 균형을 잡는 공
-const sealBall = `
-  <g class="seal__ball">
-    <circle class="s-ball" cx="60" cy="3" r="10"/>
-    <path class="s-ball-band" d="M57 -6.5q-3 9.5 0 19h6q3-9.5 0-19z"/>
-  </g>`;
+const createSeal = ({ pose, className = '' }) => {
+  const [x, y, width, angle, cx, cy] = SEAL_HATS[pose];
+  return `
+    <svg class="seal ${className}" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+      <use href="#seal-${pose}" width="160" height="160"/>
+      <g transform="rotate(${angle} ${cx} ${cy})">
+        <g class="seal__hat"><use href="#seal-hat" x="${x}" y="${y}" width="${width}" height="${(width * 82) / 128}"/></g>
+      </g>
+    </svg>`;
+};
+
+// 빈 상태: 가장자리 너머로 빼꼼 내다보는 하프 물범
+const emptySeal = createSeal({ pose: 'peek', className: 'seal--peek' });
 
 // 프로젝트 객체 하나 → 카드 HTML 문자열 (템플릿 리터럴). index는 01, 02… 번호 표시에 쓴다
 const createProjectCard = ({ name, description, url, homepage, language, stars, forks, pushedAt }, index) => `
@@ -414,9 +419,9 @@ const renderProjects = () => {
       projectsMeta.textContent = 'GitHub에 공개된 저장소를 불러옵니다.';
       projectsStatus.innerHTML = `
         <div class="state state--loading">
-          <div class="seal-bob" aria-hidden="true">
-            ${createSeal({ face: 'calm', flippers: 'up', className: 'seal--bob', extra: sealBall })}
-            <span class="seal-bob__water"></span>
+          <div class="seal-walk" aria-hidden="true">
+            ${createSeal({ pose: 'walk', className: 'seal--walk' })}
+            <span class="seal-walk__ground"></span>
           </div>
           <p class="state__title">프로젝트를 불러오는 중...</p>
         </div>`;
@@ -427,7 +432,7 @@ const renderProjects = () => {
       projectsMeta.textContent = 'GitHub에서 저장소 목록을 받아 오지 못했습니다.';
       projectsStatus.innerHTML = `
         <div class="state state--error" role="alert">
-          ${createSeal({ face: 'sad', className: 'seal--sad' })}
+          ${createSeal({ pose: 'curious', className: 'seal--curious' })}
           <p class="state__title">프로젝트를 불러올 수 없습니다</p>
           <p class="state__desc">${escapeHTML(errorMessage)}</p>
           <button type="button" class="btn btn--primary" data-action="retry">다시 시도</button>
@@ -438,10 +443,7 @@ const renderProjects = () => {
       projectsGrid.innerHTML = '';
       projectsStatus.innerHTML = `
         <div class="state state--empty">
-          <div class="state__seal">
-            ${createSeal({ face: 'calm', className: 'seal--empty' })}
-            <span class="state__bubble" aria-hidden="true">?</span>
-          </div>
+          ${emptySeal}
           <p class="state__title">표시할 프로젝트가 없습니다</p>
           <p class="state__desc">공개 저장소가 생기면 여기에 카드로 나타납니다.</p>
         </div>`;
@@ -457,10 +459,7 @@ const renderProjects = () => {
         projectsGrid.innerHTML = '';
         projectsStatus.innerHTML = `
           <div class="state state--empty">
-            <div class="state__seal">
-              ${createSeal({ face: 'calm', className: 'seal--empty' })}
-              <span class="state__bubble" aria-hidden="true">?</span>
-            </div>
+            ${emptySeal}
             <p class="state__title">표시할 프로젝트가 없습니다</p>
             <p class="state__desc">${escapeHTML(activeLanguage)}(으)로 만든 공개 저장소가 아직 없습니다.</p>
             <button type="button" class="btn btn--ghost" data-filter="${ALL_LANGUAGES}">전체 보기</button>
